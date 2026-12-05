@@ -1097,6 +1097,8 @@ html[data-theme=dark] .modal::backdrop{background:rgba(0,0,0,.68)}
       const card=r=>iaCard(r.nome+(r.parcela?' ('+r.parcela+')':''),r.valor,r.forma==='credito'?'credit':'expense','Vencimento: '+showDate(r.vencimento)+(r.status==='reservado'?' · Reservado':r.forma==='credito'&&r.tipo!=='fatura'?' · Na fatura':''));
       const group=(heading,items)=>items.length?'### '+heading+'\n'+items.map(card).join('\n'):'';
       const pieces=['## '+title+(target?' · '+monthLabel(target):'')];
+      if(overdue&&!target)pieces.push('Vencimentos do mês atual.');
+      if(near&&!target&&days===null&&nearestMonth&&nearestMonth!==current)pieces.push('Não há vencimentos futuros neste mês. Os mais próximos estão em '+monthLabel(nearestMonth)+'.');
       if(/\bquanto\b|\btotal\b/.test(q)){
         const relevant=overdue?late:near||todayOnly||days!==null?future:[...late,...future];
         if((fixed||install)&&relevant.some(r=>r.forma==='credito'))pieces.push('Total dos itens selecionados (inclui componentes de faturas): '+money(relevant.reduce((n,r)=>n+r.valor,0))+'.');
@@ -1108,7 +1110,7 @@ html[data-theme=dark] .modal::backdrop{background:rgba(0,0,0,.68)}
       if(!overdue){
         const selected=near&&!explicitDays?future.slice(0,6):future.slice(0,24);
         if(selected.length)pieces.push(group(todayOnly?'Vencem hoje':'Próximos vencimentos',selected)+(future.length>selected.length?'\nMais '+(future.length-selected.length)+' no período consultado.':''));
-        else pieces.push(todayOnly?'Nenhum vencimento hoje.':days!==null?'Nenhum vencimento no intervalo solicitado.':target?'Nenhum vencimento futuro neste mês.':'Nenhum vencimento encontrado no período consultado.');
+        else pieces.push(todayOnly?'Nenhum vencimento hoje.':days!==null?'Nenhum vencimento no intervalo solicitado.':target?'Nenhum vencimento futuro neste mês.':'Nenhum vencimento futuro encontrado até '+monthLabel(monthOffsets[monthOffsets.length-1])+'.');
       }else if(!late.length)pieces.push('Nenhum lançamento vencido no período consultado.');
       if((fixed||install)&&rows.some(r=>r.forma==='credito'))pieces.push('Itens no crédito fazem parte da fatura e não são cobranças adicionais.');
       if(!fixed&&!install&&!invoice)pieces.push('As compras no crédito estão agrupadas nas respectivas faturas, sem duplicação.');
