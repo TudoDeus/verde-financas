@@ -1020,6 +1020,93 @@ html[data-theme=dark] .modal::backdrop{background:rgba(0,0,0,.68)}
       items.sort((a,b)=>priority(a)-priority(b)||a.vencimento.localeCompare(b.vencimento)||a.nome.localeCompare(b.nome));
       return items;
     }
+    // Exact local answers: dates and projections never require model inference.
+    const iaText=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+    function iaMonth(q,nowMonth){
+      const names=['janeiro','fevereiro','marco','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+      const explicit=q.match(/\b(0[1-9]|1[0-2])\/(20\d{2})\b/);if(explicit)return explicit[2]+'-'+explicit[1];
+      const iso=q.match(/\b(20\d{2})-(0[1-9]|1[0-2])\b/);if(iso)return iso[1]+'-'+iso[2];
+      const named=q.match(new RegExp('\\b('+names.join('|')+')(?:\\s+(?:de\\s+)?(20\\d{2}))?\\b'));
+      if(named){const num=names.indexOf(named[1])+1,year=Number(nowMonth.slice(0,4))+(num<Number(nowMonth.slice(5))?1:0);return (named[2]||year)+'-'+pad(num)}
+      if(/\b(?:proximo mes|mes que vem)\b/.test(q))return addMonth(nowMonth,1);
+      if(/\b(?:mes passado|mes anterior)\b/.test(q))return addMonth(nowMonth,-1);
+      if(/\b(?:este|esse|deste|desse|nesse|neste|atual) mes\b|\bmes atual\b/.test(q))return nowMonth;
+      return null;
+    }
+    function iaCard(label,value,tone,note){
+      return '[[card:'+JSON.stringify({label:String(label).replace(/[\r\n]/g,' ').slice(0,80),value:Math.round(value*100)/100,unit:'BRL',tone,note:String(note||'').slice(0,120)})+']]';
+    }
+    function iaLocalAgenda(months){
+      const result=[];
+      for(const month of [...new Set(months)]){
+        const stats=monthStats(month);
+        for(const r of stats.rows){
+          if(r.kind!=='expense')continue;
+          const credit=r.method==='credit',paid=credit&&data.paidInvoices?.[r.cardId+'|'+month]===true;
+          result.push({nome:r.description,tipo:r.repeat==='monthly'?'fixo':r.repeat==='installments'?'parcela':'avulso',valor:r.amount,vencimento:r.date,mesReferencia:month,status:paid?'pago':r.status,forma:credit?'credito':'conta',cartao:credit?data.cards.findIndex(c=>c.id===r.cardId)+1:null,parcela:r.count?r.index+'/'+r.count:null});
+        }
+        data.cards.forEach((c,i)=>{
+          const rows=stats.rows.filter(r=>r.kind==='expense'&&r.method==='credit'&&r.cardId===c.id);
+          const value=stats.perCard[c.id]||0;if(value<=0)return;
+          const status=data.paidInvoices?.[c.id+'|'+month]||rows.length&&rows.every(r=>r.status==='pago')?'pago':rows.length&&rows.every(r=>r.status==='reservado'||r.status==='pago')?'reservado':'pendente';
+          result.push({nome:'Fatura '+(c.name||'Cartão '+(i+1)),tipo:'fatura',valor:value,vencimento:clamped(addMonth(month,c.dueDay<=c.closingDay?1:0),c.dueDay),mesReferencia:month,status,forma:'credito',cartao:i+1});
+        });
+      }
+      return result.sort((a,b)=>a.vencimento.localeCompare(b.vencimento)||a.nome.localeCompare(b.nome));
+    }
+    function iaExactAnswer(question,previous='',date=new Date().toLocaleDateString('sv-SE')){
+      const q=iaText(question),prior=iaText(previous),current=ym(date);
+      const follow=/^(?:e\s+)?(?:quais|qual|me mostre|mostre|liste|e os|e as).{0,35}(?:mais proxim|proxim|perto)/.test(q)&&!/\b(?:fix[oa]s?|parcelas?|faturas?|lancamentos?|contas?|despesas?)\b/.test(q);
+      const scope=follow?prior+' '+q:q;
+      // Do not intercept hypothetical, advice, named-item or mixed financial questions.
+      if(/\b(?:se eu|e se|simul|economiz|compar|invest|estrateg|recomen|devo|como|por que|porque|aument|reduz|cortar|antecip|quitar|planej|ajuste|alter|exclu|cadast|quanto posso)\w*/.test(q))return null;
+      const target=iaMonth(q,current)||(follow?iaMonth(prior,current):null);
+      if(/\b(?:projecao|previsao|projet[ea]|prev[ej][ar])\b/.test(q)&&!/\b(?:venc|fixos?|parcelas?|faturas?|pendentes?)\w*/.test(q)){
+        const month=target||selectedMonth,x=monthStats(month),balance=balanceThrough(month);
+        return '## Projeção · '+monthLabel(month)+'\n'+[
+          iaCard('Entradas previstas',x.income,'income','Mês de referência'),
+          iaCard('Saídas previstas',x.outgo,'expense','Inclui as faturas'),
+          iaCard('Saldo mensal',x.net,'balance','Entradas − saídas'),
+          ...(Number.isFinite(balance)?[iaCard('Saldo acumulado',balance,'balance','Ao final do mês')]:[])
+        ].join('\n')+'\n\nValores calculados pelo aplicativo com os lançamentos cadastrados. O saldo é uma previsão, não o dinheiro disponível.';
+      }
+      const due=/\b(?:venc\w*|atrasad\w*|pendentes?|a pagar|proxim\w*|perto)\b/.test(scope)&&/\b(?:lancamentos?|contas?|despesas?|fix[oa]s?|faturas?|parcelas?|vencimentos?)\b/.test(scope);
+      if(!due||!(/\b(?:quais|qual|liste|mostre|ver|quanto|tem|tenho|vencimentos)\b/.test(q)||follow))return null;
+      // Only broad calendar queries, not questions about a specific named bill.
+      if(/\b(?:de|do|da)\s+(?:cartao\s+\d|aluguel|internet|luz|condominio)\b/.test(q))return null;
+      const fixed=/\bfix[oa]s?\b/.test(scope),install=/\bparcelas?\b/.test(scope)&&!fixed,invoice=/\bfaturas?\b/.test(scope)&&!fixed&&!install;
+      const overdue=/\b(?:atrasad\w*|vencid[oa]s?)\b/.test(q),pending=/\bpendentes?\b/.test(q),reserved=/\breservad[oa]s?\b/.test(q);
+      const near=/\b(?:proxim\w*|perto|breve)\b/.test(q),todayOnly=/\bhoje\b/.test(q)&&!near;
+      const explicitDays=q.match(/\b(?:proximos?|em|daqui a)\s+(\d{1,3})\s+dias?\b/);
+      const days=explicitDays?Math.min(365,Number(explicitDays[1])):null;
+      const limitDate=days!==null?new Date(Date.parse(date+'T12:00:00Z')+Math.max(0,days-1)*86400000).toISOString().slice(0,10):null;
+      const reference=target||current;
+      const monthOffsets=target?[addMonth(target,-1),target,addMonth(target,1)]:Array.from({length:days!==null?Math.ceil(days/28)+2:near?14:3},(_,i)=>addMonth(current,i-1));
+      let rows=iaLocalAgenda(monthOffsets).filter(r=>fixed?r.tipo==='fixo':install?r.tipo==='parcela':invoice?r.tipo==='fatura':r.forma==='conta'||r.tipo==='fatura');
+      rows=rows.filter(r=>reserved?r.status==='reservado':pending?r.status==='pendente':r.status!=='pago');
+      if(target)rows=rows.filter(r=>ym(r.vencimento)===target);
+      else if(!near&&days===null&&!todayOnly)rows=rows.filter(r=>ym(r.vencimento)===reference);
+      if(todayOnly)rows=rows.filter(r=>r.vencimento===date);
+      if(limitDate)rows=rows.filter(r=>r.vencimento>=date&&r.vencimento<=limitDate);
+      if(overdue)rows=rows.filter(r=>r.vencimento<date);
+      const late=rows.filter(r=>r.vencimento<date),future=rows.filter(r=>r.vencimento>=date);
+      const title=fixed?'Lançamentos fixos':install?'Parcelas':invoice?'Faturas':'Contas a pagar';
+      const card=r=>iaCard(r.nome+(r.parcela?' ('+r.parcela+')':''),r.valor,r.forma==='credito'?'credit':'expense','Vencimento: '+showDate(r.vencimento)+(r.status==='reservado'?' · Reservado':r.forma==='credito'&&r.tipo!=='fatura'?' · Na fatura':''));
+      const group=(heading,items)=>items.length?'### '+heading+'\n'+items.map(card).join('\n'):'';
+      const pieces=['## '+title+(target?' · '+monthLabel(target):'')];
+      if(overdue||(!near&&!todayOnly&&days===null)||(!fixed&&!install&&!invoice&&near&&!target)){
+        const items=late.slice(0,12);if(items.length)pieces.push(group('Vencidos',items)+(late.length>items.length?'\nMais '+(late.length-items.length)+' vencidos.':''));
+      }
+      if(!overdue){
+        const selected=near&&!explicitDays?future.slice(0,6):future.slice(0,24);
+        if(selected.length)pieces.push(group(todayOnly?'Vencem hoje':'Próximos vencimentos',selected)+(future.length>selected.length?'\nMais '+(future.length-selected.length)+' no período consultado.':''));
+        else pieces.push(todayOnly?'Nenhum vencimento hoje.':days!==null?'Nenhum vencimento no intervalo solicitado.':target?'Nenhum vencimento futuro neste mês.':'Nenhum vencimento encontrado no período consultado.');
+      }else if(!late.length)pieces.push('Nenhum lançamento vencido no período consultado.');
+      if((fixed||install)&&rows.some(r=>r.forma==='credito'))pieces.push('Itens no crédito fazem parte da fatura e não são cobranças adicionais.');
+      if(!fixed&&!install&&!invoice)pieces.push('As compras no crédito estão agrupadas nas respectivas faturas, sem duplicação.');
+      return pieces.filter(Boolean).join('\n\n');
+    }
+    window.VerdeIAConsultaLocal=iaExactAnswer;
     window.VerdeIAContext=()=>{
       const m=monthStats(selectedMonth),round=n=>Math.round(n*100)/100;
       const cats={};for(const r of m.rows){if(r.kind==='expense'){const name=String(r.category||'Sem categoria').slice(0,60);cats[name]=(cats[name]||0)+r.amount}}
