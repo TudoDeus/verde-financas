@@ -1081,7 +1081,7 @@ html[data-theme=dark] .modal::backdrop{background:rgba(0,0,0,.68)}
       const days=explicitDays?Math.min(365,Number(explicitDays[1])):null;
       const limitDate=days!==null?new Date(Date.parse(date+'T12:00:00Z')+Math.max(0,days-1)*86400000).toISOString().slice(0,10):null;
       const reference=target||current;
-      const monthOffsets=target?[addMonth(target,-1),target,addMonth(target,1)]:Array.from({length:days!==null?Math.ceil(days/28)+2:near?14:3},(_,i)=>addMonth(current,i-1));
+      const monthOffsets=target?[addMonth(target,-1),target,addMonth(target,1)]:Array.from({length:days!==null?Math.ceil(days/28)+2:near?4:3},(_,i)=>addMonth(current,i-1));
       let rows=iaLocalAgenda(monthOffsets).filter(r=>fixed?r.tipo==='fixo':install?r.tipo==='parcela':invoice?r.tipo==='fatura':r.forma==='conta'||r.tipo==='fatura');
       rows=rows.filter(r=>reserved?r.status==='reservado':pending?r.status==='pendente':r.status!=='pago');
       if(target)rows=rows.filter(r=>ym(r.vencimento)===target);
@@ -1089,11 +1089,19 @@ html[data-theme=dark] .modal::backdrop{background:rgba(0,0,0,.68)}
       if(todayOnly)rows=rows.filter(r=>r.vencimento===date);
       if(limitDate)rows=rows.filter(r=>r.vencimento>=date&&r.vencimento<=limitDate);
       if(overdue)rows=rows.filter(r=>r.vencimento<date);
-      const late=rows.filter(r=>r.vencimento<date),future=rows.filter(r=>r.vencimento>=date);
+      const late=rows.filter(r=>r.vencimento<date),allFuture=rows.filter(r=>r.vencimento>=date);
+      // Without a requested month or day range, prioritize this month, then the earliest following month with bills.
+      const nearestMonth=allFuture[0]?.vencimento.slice(0,7);
+      const future=near&&!target&&days===null?allFuture.filter(r=>ym(r.vencimento)===nearestMonth):allFuture;
       const title=fixed?'Lançamentos fixos':install?'Parcelas':invoice?'Faturas':'Contas a pagar';
       const card=r=>iaCard(r.nome+(r.parcela?' ('+r.parcela+')':''),r.valor,r.forma==='credito'?'credit':'expense','Vencimento: '+showDate(r.vencimento)+(r.status==='reservado'?' · Reservado':r.forma==='credito'&&r.tipo!=='fatura'?' · Na fatura':''));
       const group=(heading,items)=>items.length?'### '+heading+'\n'+items.map(card).join('\n'):'';
       const pieces=['## '+title+(target?' · '+monthLabel(target):'')];
+      if(/\bquanto\b|\btotal\b/.test(q)){
+        const relevant=overdue?late:near||todayOnly||days!==null?future:[...late,...future];
+        if((fixed||install)&&relevant.some(r=>r.forma==='credito'))pieces.push('Total dos itens selecionados (inclui componentes de faturas): '+money(relevant.reduce((n,r)=>n+r.valor,0))+'.');
+        else pieces.push(iaCard('Total a pagar',relevant.reduce((n,r)=>n+r.valor,0),'expense','Período consultado'));
+      }
       if(overdue||(!near&&!todayOnly&&days===null)||(!fixed&&!install&&!invoice&&near&&!target)){
         const items=late.slice(0,12);if(items.length)pieces.push(group('Vencidos',items)+(late.length>items.length?'\nMais '+(late.length-items.length)+' vencidos.':''));
       }
