@@ -171,7 +171,8 @@ $('via-form').onsubmit=async e=>{
      if(!confirm('A Verde IA usa a Groq para analisar suas perguntas e um resumo financeiro. Não envie senhas, CPF ou dados bancários identificáveis.\n\nAutorizar o uso da IA neste dispositivo?'))return;
      grantConsent(key);
    }
-   const past=history.slice(-6),context=window.VerdeIAContext();
+   const context=window.VerdeIAContext(),past=history.slice(-6).map(x=>({role:x.role,content:String(x.content).slice(0,1200)}));
+   while(past.length&&JSON.stringify({question:q,context,history:past,consent:true}).length>21800)past.shift();
    add('user',q);input.value='';resizeInput();
    pending=document.createElement('div');pending.className='via-pending';pending.innerHTML='<span class="via-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Analisando…</span>';$('via-log').append(pending);scrollLog();
    const controller=new AbortController();timer=setTimeout(()=>controller.abort(),40000);
