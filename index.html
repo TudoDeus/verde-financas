@@ -988,20 +988,68 @@ html[data-theme=dark] .modal::backdrop{background:rgba(0,0,0,.68)}
     app.addEventListener('submit',e=>{if(e.target.id!=='settings-form')return;e.preventDefault();const f=Object.fromEntries(new FormData(e.target));if(!monthRE.test(f.openingMonth)){toast('Mês-base inválido.');return}data.settings.openingMonth=f.openingMonth;refresh();toast('Mês-base salvo.')});
     document.getElementById('bank-csv-file').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;if(file.size>1024*1024){toast('CSV acima de 1 MB.');return}try{const rows=parseBankCSV(await file.text());if(!rows.length){toast('Nenhuma movimentação válida encontrada.');return}const existing=new Set(data.bankInbox.map(x=>x.fingerprint));let added=0;for(const x of rows){const fingerprint=[x.date,x.description.toLowerCase().replace(/\s+/g,' '),x.amount,x.bankType,x.bankTime].join('|');if(existing.has(fingerprint))continue;existing.add(fingerprint);data.bankInbox.push({id:uid(),...x,accountId:data.accounts[0].id,categoryId:'',status:'pending',fingerprint,entryId:''});added++}refresh();toast(added+' movimentação(ões) importada(s) para revisão.')}catch(err){toast(err.message||'Erro ao importar CSV.')}});
     document.getElementById('backup-file').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;if(file.size>5*1024*1024){toast('Backup acima do limite de 5 MB.');return}try{const parsed=normalizeData(JSON.parse(await file.text()));if(!confirm(`Importar ${parsed.entries.length} lançamentos e ${parsed.cards.length} cartões? Isso SUBSTITUIRÁ os dados atuais da sua conta online.`))return;data=parsed;selectedMonth=thisMonth;view='overview';search='';refresh();toast('Backup importado com sucesso.')}catch(err){toast(`Não foi possível importar: ${err.message||'arquivo inválido'}`)}});
+    // Financial calendar for Verde IA. Reuse the same calculated occurrences as the UI.
+    function verdeIAAgenda(referenceMonth,nowDate){
+      const current=ym(nowDate),months=[...new Set([referenceMonth,addMonth(current,-1),current,addMonth(current,1)])];
+      const round=n=>Math.round(n*100)/100;
+      const daysFrom=date=>Math.round((Date.parse(date+'T12:00:00Z')-Date.parse(nowDate+'T12:00:00Z'))/86400000);
+      const safeLabel=v=>String(v||'').replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi,'[oculto]').replace(/(?:\d[.\s/-]?){7,}/g,'[oculto]').slice(0,65);
+      const items=[];
+      for(const month of months){
+        const stats=monthStats(month);
+        for(const r of stats.rows){
+          if(r.kind!=='expense')continue;
+          const days=daysFrom(r.date);
+          // All selected-month expenses, plus current and upcoming actual due dates.
+          if(month!==referenceMonth&&(days<0&&r.date.slice(0,7)!==current||days>31))continue;
+          const onCredit=r.method==='credit',paidInvoice=onCredit&&data.paidInvoices?.[r.cardId+'|'+month]===true;
+          const item={nome:safeLabel(r.description||r.category||'Despesa'),tipo:r.repeat==='monthly'?'fixo':r.repeat==='installments'?'parcela':'avulso',valor:round(r.amount),vencimento:r.date,mesReferencia:month,status:paidInvoice?'pago':r.status,forma:onCredit?'credito':'conta'};
+          if(onCredit)item.cartao=data.cards.findIndex(c=>c.id===r.cardId)+1;
+          if(r.repeat==='installments')item.parcela=r.index+'/'+r.count;
+          items.push(item);
+        }
+        data.cards.forEach((c,i)=>{
+          const total=stats.perCard[c.id]||0;if(total<=0)return;
+          const due=clamped(addMonth(month,c.dueDay<=c.closingDay?1:0),c.dueDay),days=daysFrom(due);
+          if(month!==referenceMonth&&(days<0&&due.slice(0,7)!==current||days>31))return;
+          items.push({nome:'Fatura Cartão '+(i+1),tipo:'fatura',valor:round(total),vencimento:due,mesReferencia:month,status:data.paidInvoices?.[c.id+'|'+month]?'pago':'pendente',forma:'credito',cartao:i+1});
+        });
+      }
+      // Prioritize the selected month's fixed bills and unpaid due dates. Keep the list bounded.
+      const priority=r=>r.tipo==='fixo'&&r.mesReferencia===referenceMonth?0:r.status!=='pago'&&daysFrom(r.vencimento)>=0&&daysFrom(r.vencimento)<=31?1:r.status!=='pago'&&r.vencimento.slice(0,7)===current?2:r.mesReferencia===referenceMonth?3:4;
+      items.sort((a,b)=>priority(a)-priority(b)||a.vencimento.localeCompare(b.vencimento)||a.nome.localeCompare(b.nome));
+      return items;
+    }
     window.VerdeIAContext=()=>{
       const m=monthStats(selectedMonth),round=n=>Math.round(n*100)/100;
       const cats={};for(const r of m.rows){if(r.kind==='expense'){const name=String(r.category||'Sem categoria').slice(0,60);cats[name]=(cats[name]||0)+r.amount}}
       const installments=m.rows.filter(r=>r.repeat==='installments'&&r.kind==='expense');
-      return {moeda:'BRL',mes:selectedMonth,mesAtual:thisMonth,entradas:m.income,saidas:m.outgo,saldoMensal:m.net,saldoAcumuladoPrevisto:balanceThrough(selectedMonth),faturasIncluidasNasSaidas:m.credit,
+      const hoje=new Date().toLocaleDateString('sv-SE');
+      const agenda=verdeIAAgenda(selectedMonth,hoje);
+      const ctx={moeda:'BRL',mes:selectedMonth,mesAtual:ym(hoje),hoje,agendaVencimentos:[],totalVencimentos:agenda.length,agendaCompleta:false,entradas:m.income,saidas:m.outgo,saldoMensal:m.net,saldoAcumuladoPrevisto:balanceThrough(selectedMonth),faturasIncluidasNasSaidas:m.credit,
       categorias:Object.entries(cats).sort((a,b)=>b[1]-a[1]).slice(0,15).map(([categoria,valor])=>({categoria,valor:round(valor)})),
       despesasFixas:round(m.rows.filter(r=>r.kind==='expense'&&r.repeat==='monthly').reduce((n,r)=>n+r.amount,0)),
       despesasPendentes:round(m.rows.filter(r=>r.kind==='expense'&&r.status==='pendente').reduce((n,r)=>n+r.amount,0)),
       despesasReservadas:round(m.rows.filter(r=>r.kind==='expense'&&r.status==='reservado').reduce((n,r)=>n+r.amount,0)),
       parcelasNoMes:round(installments.reduce((n,r)=>n+r.amount,0)),
       parcelas:installments.sort((a,b)=>b.amount-a.amount).slice(0,15).map(r=>({categoria:String(r.category||'Outros').slice(0,60),valor:r.amount,parcela:r.index,total:r.count,termino:addMonth(selectedMonth,r.count-r.index)})),
-      cartoes:data.cards.slice(0,10).map((c,i)=>({cartao:i+1,limite:c.limit,fatura:m.perCard[c.id]||0,fechamento:c.closingDay,vencimento:c.dueDay})),
+      cartoes:data.cards.slice(0,10).map((c,i)=>({cartao:i+1,limite:c.limit,fatura:m.perCard[c.id]||0,fechamento:c.closingDay,vencimento:c.dueDay,dataFechamento:clamped(selectedMonth,c.closingDay),dataVencimento:clamped(addMonth(selectedMonth,c.dueDay<=c.closingDay?1:0),c.dueDay),statusFatura:data.paidInvoices?.[c.id+'|'+selectedMonth]?'pago':'pendente'})),
       previsao:Array.from({length:12},(_,i)=>{const mes=addMonth(selectedMonth,i),x=monthStats(mes);return {mes,entradas:x.income,saidas:x.outgo,saldoMensal:x.net,acumulado:balanceThrough(mes)}}),
       metas:(data.wishlist||[]).filter(w=>!w.bought).slice(0,15).map(w=>({item:String(w.name||'Meta').slice(0,70),custo:w.cost,reservado:w.saved,prioridade:w.priority,prazo:w.target||null}))};
+      // Preserve valid JSON and enough room for the calendar and recent conversation.
+      while(JSON.stringify(ctx).length>9000){
+        const list=[ctx.metas,ctx.categorias,ctx.parcelas].sort((a,b)=>b.length-a.length)[0];
+        if(!list.length)break;
+        list.pop();
+      }
+      let size=JSON.stringify(ctx).length;
+      for(const item of agenda){
+        const extra=JSON.stringify(item).length+1;
+        if(size+extra>12500)break;
+        ctx.agendaVencimentos.push(item);size+=extra;
+      }
+      ctx.agendaCompleta=ctx.agendaVencimentos.length===agenda.length;
+      return ctx;
     };
     window.VerdeCloud.start({load:remote=>{data=normalizeData(remote);monthCache.clear();render()},initial:()=>{data=defaultData();monthCache.clear();render();return data},notice:toast});
   })();
