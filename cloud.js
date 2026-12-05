@@ -21,6 +21,7 @@ if(data){version=data.version;last=JSON.stringify(data.payload);api.load(data.pa
 if(localStorage.getItem('verde_unsynced_backup')){status('Existe backup local de alterações não sincronizadas.');alert('Há alterações não sincronizadas neste navegador. Confira o backup local.');}
 gate.style.display='none';}catch(e){user=null;msg('Erro ao carregar: '+e.message)}}
 window.VerdeCloud={
+async assistantToken(){if(demo||!user||!client)throw Error('Entre com sua conta online para usar a Verde IA.');const {data,error}=await client.auth.getSession();if(error||!data?.session?.access_token)throw Error('Sessão expirada. Entre novamente.');return data.session.access_token;},
 save(d){if(demo){try{localStorage.setItem(demoKey,JSON.stringify(d));status('Demonstração salva neste navegador')}catch(e){status('Armazenamento local indisponível')}return}if(!user||blocked){emergency(d);status('Dados não sincronizados — exporte backup JSON');return}pending=JSON.parse(JSON.stringify(d));emergency(pending);clearTimeout(timer);timer=setTimeout(flush,450)},
 async signOut(){if(demo){demo=false;location.reload();return}if(pending){await flush();if(pending||blocked){alert('Há dados não sincronizados. Exporte backup antes de sair.');return}}await client.auth.signOut();location.reload()},
 async start(callbacks){api=callbacks;const cfg=window.VERDE_CONFIG;
