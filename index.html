@@ -451,7 +451,7 @@ html[data-theme=dark] .upcoming-due-panel .due-reserved{color:#ffdb8b}
 .home-feature-deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 20px;align-items:start;min-width:0}
 .home-feature-deck[data-focused=true]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .home-feature-deck>[data-home-section]{margin:0!important;min-width:0;padding:0;overflow:hidden;border-radius:21px;align-self:stretch;background:var(--card);border:1px solid var(--line);box-shadow:0 5px 16px #16392709}
-.home-feature-deck>[data-home-section][data-expanded=true]{grid-column:1/-1;box-shadow:0 8px 24px #16392712;animation:homeFeatureReveal .28s cubic-bezier(.2,.75,.25,1) both}
+.home-feature-deck>[data-home-section][data-expanded=true]{grid-column:1/-1;box-shadow:0 8px 24px #16392712}
 .home-feature-toggle{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;position:relative;width:100%;min-height:116px;background:none;color:var(--ink);border:0;padding:13px 6px 11px;font:inherit;text-align:center;cursor:pointer;transition:background .2s,transform .2s}
 .home-feature-toggle:active{transform:scale(.97)}
 .home-feature-toggle:focus-visible{outline-offset:-4px;border-radius:19px}
@@ -470,7 +470,7 @@ html[data-theme=dark] .upcoming-due-panel .due-reserved{color:#ffdb8b}
 .home-feature-deck>[data-expanded=true] .home-feature-arrow{display:flex;margin-left:auto;transform:rotate(90deg)}
 .home-feature-deck>[data-expanded=true] .home-feature-count{font-size:11px}
 .home-feature-body[hidden]{display:none!important}
-.home-feature-inner{padding:0 14px 14px;min-width:0;animation:homeFeatureReveal .25s ease both}
+.home-feature-inner{padding:0 14px 14px;min-width:0}
 .home-feature-details{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:8px;flex-wrap:wrap}
 .home-feature-details p{font-size:11px;color:var(--sub);margin:0;line-height:1.4}
 .home-feature-details button{margin-left:auto}
@@ -482,6 +482,14 @@ html[data-theme=dark] [data-home-section=subscriptions] .home-feature-symbol{bac
 @keyframes homeFeatureReveal{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:360px){.home-feature-deck{gap:7px}.home-feature-name{font-size:11px}.home-feature-count{font-size:10px}.home-feature-toggle{min-height:108px;padding-inline:4px}}
 @media(prefers-reduced-motion:reduce){.home-feature-toggle,.home-feature-deck>[data-home-section],.home-feature-inner{animation:none!important;transition:none!important}}
+
+
+/* Grid position and size transitions are driven by measured geometry. */
+.home-feature-deck>[data-home-section]{transform-origin:top left;transition:box-shadow .38s ease}
+.home-feature-deck>[data-expanded=true]{z-index:1;position:relative}
+.home-feature-toggle .home-feature-symbol{transition:background .25s ease,color .25s ease}
+.home-feature-toggle .home-feature-arrow{transition:transform .3s cubic-bezier(.22,.8,.24,1)}
+@media(prefers-reduced-motion:reduce){.home-feature-deck>[data-home-section],.home-feature-toggle .home-feature-symbol,.home-feature-toggle .home-feature-arrow{transition:none!important}}
 
 </style>
 </head>
@@ -837,6 +845,8 @@ html[data-theme=dark] [data-home-section=subscriptions] .home-feature-symbol{bac
     function setupHomeSections(){
       const deck=app.querySelector('.home-feature-deck');if(!deck)return;
       const panels=[];
+      let motion=[];
+      let motionGeneration=0;
       const meta={
         installments:{title:'Parcelas ativas',short:'Parcelas',ico:'receipt'},
         upcoming:{title:'Próximos vencimentos',short:'Vencimentos',ico:'calendar'},
@@ -861,10 +871,42 @@ html[data-theme=dark] [data-home-section=subscriptions] .home-feature-symbol{bac
         oldHeader.replaceWith(button);panel.append(body);
         panels.push({panel,button,body,key,info});
         button.addEventListener('click',()=>{
-          homeFeatureFocus=homeFeatureFocus===key?null:key;
+          const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const animate=!reduced&&typeof panel.animate==='function';
+          const before=animate?new Map(panels.map(p=>[p.key,p.panel.getBoundingClientRect()])):null;
+          const oldHeight=deck.getBoundingClientRect().height;
+          const generation=++motionGeneration;
+          motion.forEach(a=>a.cancel());motion=[];
+          const previous=homeFeatureFocus;
+          const wasFocused=document.activeElement===button;
+          homeFeatureFocus=previous===key?null:key;
           apply();
-          // Preserve the user's scroll position when the active tile changes rows.
-          if(homeFeatureFocus===key){const rect=panel.getBoundingClientRect();if(rect.top<0||rect.top>window.innerHeight-100)panel.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+          if(wasFocused)button.focus({preventScroll:true});
+          const reveal=()=>{
+            if(generation!==motionGeneration||!panel.isConnected||homeFeatureFocus!==key)return;
+            const rect=panel.getBoundingClientRect();
+            if(rect.top<0||rect.top>window.innerHeight-100)panel.scrollIntoView({block:'nearest',behavior:reduced?'instant':'smooth'});
+          };
+          if(!animate){reveal();return}
+          // FLIP: measure before/after grid reflow, then animate every tile from its previous geometry.
+          const easing='cubic-bezier(.22,.8,.24,1)';
+          const duration=380;
+          const newHeight=deck.getBoundingClientRect().height;
+          for(const p of panels){
+            const first=before.get(p.key),last=p.panel.getBoundingClientRect();
+            if(!first||!last.width||!last.height)continue;
+            const dx=first.left-last.left,dy=first.top-last.top,sx=first.width/last.width,sy=first.height/last.height;
+            if(Math.abs(dx)+Math.abs(dy)+Math.abs(sx-1)+Math.abs(sy-1)>.01){
+              const a=p.panel.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')'},{transform:'none'}],{duration,easing});
+              motion.push(a);
+            }
+            if(p.key===homeFeatureFocus&&previous!==homeFeatureFocus){
+              const inner=p.body.querySelector('.home-feature-inner');
+              if(inner)motion.push(inner.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:260,delay:95,easing,fill:'backwards'}));
+            }
+          }
+          if(Math.abs(oldHeight-newHeight)>1)motion.push(deck.animate([{height:oldHeight+'px'},{height:newHeight+'px'}],{duration,easing}));
+          Promise.allSettled(motion.map(a=>a.finished)).then(()=>{if(generation===motionGeneration){motion=[];reveal()}});
         });
       }
       function apply(){
