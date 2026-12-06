@@ -491,6 +491,100 @@ html[data-theme=dark] [data-home-section=subscriptions] .home-feature-symbol{bac
 .home-feature-toggle .home-feature-arrow{transition:transform .3s cubic-bezier(.22,.8,.24,1)}
 @media(prefers-reduced-motion:reduce){.home-feature-deck>[data-home-section],.home-feature-toggle .home-feature-symbol,.home-feature-toggle .home-feature-arrow{transition:none!important}}
 
+
+/* Verde 3: consistent financial workspace, restrained color and motion. */
+:root{--radius:18px;--green:#16836f;--sub:#64776d;--soft:#f0f5f2;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html[data-theme=dark]{--soft:#20352a;--sub:#a8bcb0}
+.panel,.home-feature-deck>[data-home-section]{box-shadow:none;border-radius:var(--radius)}
+.metric-value,.bank-tile-center strong,.installment-progress,.installments-panel .installment-progress::before{animation:none!important}
+.subscription-status.is-active i{animation:none;box-shadow:none}
+.bank-carousel>.bank-tile{border-radius:22px;box-shadow:none}
+.bank-tile.account{background:#16836f}
+.bank-tile.credit{box-shadow:none}
+.button.primary{background:#16836f;box-shadow:none}
+.home-feature-deck>[data-expanded=true]{box-shadow:none}
+.home-insights{margin:16px 0;padding:17px;display:grid;gap:12px}
+.home-insight-heading,.home-insight-footer{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.home-insight-heading>div{display:grid;gap:4px}.home-insight-heading strong{font-size:24px;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.home-insight-tag{font-size:11px;font-weight:650;color:#98691d;background:#fff1d8;border-radius:8px;padding:5px 8px}
+.home-insight-tag.is-danger{background:#ffe5e6;color:#ac353b}
+.home-insight-footer{font-size:12px;color:var(--sub)}
+.home-tool-row{display:grid;grid-template-columns:minmax(0,1fr) 86px;gap:10px;margin:12px 0}
+.home-cash-link,.home-alert-link{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:15px;text-align:left;display:grid;gap:6px;min-width:0}
+.home-cash-link span,.home-cash-link small{font-size:11px;color:var(--sub)}
+.home-cash-link strong{font-size:clamp(17px,4.5vw,24px);line-height:1.25;letter-spacing:-.4px}
+.home-alert-link{text-align:center;justify-items:center;align-content:center;color:var(--green);padding:9px}.home-alert-link span{font-size:11px;color:var(--sub)}.home-alert-link b{font-size:17px;color:var(--ink)}
+.tool-quick-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tool-shortcut{width:100%;display:flex;align-items:center;gap:9px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 10px;text-align:left;font-size:13px;font-weight:650;min-width:0}
+.tool-shortcut>svg:first-child{color:var(--green)}.tool-shortcut span{flex:1;min-width:0}.tool-shortcut>svg:last-child{color:var(--sub)}
+.tool-panel .tool-shortcut+.tool-shortcut{margin-top:7px}
+.tool-page{display:grid;gap:13px;min-width:0}.tool-page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:7px 0 1px}
+.tool-page-head small{font-size:10px;letter-spacing:1.1px;font-weight:700;color:var(--sub)}
+.tool-page-head h1{font-size:clamp(22px,4.8vw,31px);line-height:1.15;margin:5px 0 0;font-weight:750;letter-spacing:-.65px}
+.tool-month{font-size:11px;color:var(--sub);text-align:right;text-transform:capitalize}
+.tool-tabs{display:flex;gap:7px;overflow:auto;padding:3px 1px 8px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.tool-tabs button{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--sub);padding:9px 12px;border-radius:11px;font-size:12px;font-weight:650}
+.tool-tabs button.active{background:#16836f;color:white;border-color:#16836f}
+.tool-panel{min-width:0;padding:18px}.tool-panel .panel-header{margin-bottom:14px}
+.tool-panel .panel-header p{font-size:11px}
+.tool-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tool-stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px;display:grid;gap:6px;min-width:0}
+.tool-stat span,.tool-stat small{color:var(--sub);font-size:11px;line-height:1.35}
+.tool-stat strong{font-size:clamp(17px,4.4vw,24px);letter-spacing:-.6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.25}
+.tool-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end;margin:10px 0}
+.tool-form-label{grid-column:1/-1;display:grid;gap:4px}.tool-form-label small{font-size:11px;color:var(--sub)}
+.tool-field{display:grid;gap:6px;min-width:0;font-size:12px;color:var(--sub);font-weight:600}
+.tool-field input,.tool-field select{width:100%;min-width:0;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:10px;border-radius:9px;min-height:42px;font-size:16px}
+.tool-form .button,.tool-inline-input .button{min-width:0;font-size:12px}
+.tool-form.tool-inline{border-bottom:1px solid var(--line);padding:10px 0}
+.tool-note{font-size:12px;color:var(--sub);line-height:1.65;margin:8px 0 13px}
+.tool-empty{text-align:center;color:var(--sub);font-size:13px;padding:24px 10px}
+.tool-list-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;min-width:0}
+.tool-list-row:last-child{border-bottom:none}.tool-list-row>div{min-width:0;flex:1;display:grid;gap:4px}.tool-list-row b{overflow-wrap:anywhere}
+.tool-list-row small{font-size:11px;color:var(--sub)}.tool-list-row strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tool-progress{height:7px;border-radius:999px;overflow:hidden;background:var(--soft);border:1px solid var(--line)}.tool-progress i{height:100%;display:block;background:#16836f;border-radius:999px;transition:width .28s}
+.tool-budget-row{display:grid;gap:8px;border-bottom:1px solid var(--line);padding:15px 0}.tool-budget-row:last-child{border-bottom:none;padding-bottom:0}
+.tool-budget-heading,.tool-category>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+.tool-budget-heading span,.tool-category span{font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums;text-align:right}
+.tool-inline-input{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.tool-calendar-week,.tool-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.tool-calendar-week{margin:0 0 6px;color:var(--sub);font-size:11px}
+.tool-day{display:grid;align-content:center;justify-items:center;gap:5px;min-width:0;min-height:45px;background:var(--soft);border:1px solid transparent;border-radius:11px;color:var(--ink);font-size:13px}
+.tool-day.is-selected{border-color:#16836f;background:#16836f;color:white}
+.tool-day-dots{height:6px;display:flex;align-items:center;gap:3px}
+.tool-day-dots i,.tool-calendar-legend i{display:inline-block;width:6px;height:6px;border-radius:50%}
+.tool-day-dots .in,.tool-calendar-legend .in{background:#18b37e}
+.tool-day-dots .out,.tool-calendar-legend .out{background:#d96363}
+.tool-day.is-selected .in{background:#c0f7df}.tool-day.is-selected .out{background:#ffc1c1}
+.tool-calendar-legend{display:flex;gap:13px;color:var(--sub);font-size:11px;margin:12px 0 0}
+.tool-table-wrap{overflow-x:auto}.tool-table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}.tool-table th,.tool-table td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.tool-table th:first-child,.tool-table td:first-child{text-align:left}
+.tool-alert{display:flex;width:100%;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:var(--ink);padding:13px 0}.tool-alert>span:nth-child(2){flex:1;display:grid;gap:4px;min-width:0}.tool-alert small{font-size:11px;line-height:1.4}.tool-alert b{font-size:13px}.tool-alert-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;flex:none;background:var(--soft);color:#16836f}.tool-alert-icon.danger{background:#ffe5e6;color:#b63b44}.tool-alert-icon.warn{background:#fff1d8;color:#a76a16}
+.tool-category{display:grid;gap:7px;margin-bottom:12px}.tool-report-summary{display:flex;justify-content:space-between;align-items:center;gap:12px}.tool-report-summary strong{font-size:26px;font-variant-numeric:tabular-nums}
+.verde-bottom-nav{display:none}
+@media(max-width:760px){
+  .main{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+  .mobile-shortcuts{display:none!important}
+  .mobile-wallet-head{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:15px;margin-bottom:12px}
+  html[data-theme=dark] .mobile-wallet-head{background:var(--card);color:var(--ink)}
+  .mobile-wallet-head .mobile-wallet-home,.mobile-wallet-head .mobile-wallet-action,.mobile-wallet-head .mobile-wallet-calendar{color:var(--ink)}
+  .mobile-wallet-head .mobile-wallet-action,.mobile-wallet-head .mobile-wallet-calendar{background:var(--soft);border:1px solid var(--line)}
+  .mobile-wallet-head .wallet-sub{display:none}.mobile-wallet-head .wallet-last-entry{font-size:9px;color:var(--sub)}
+  .mobile-wallet-head .brand-symbol{background:#16836f;color:#fff;transform:none}.mobile-wallet-head .brand-symbol svg{transform:none}
+  .verde-bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:650;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.2fr .9fr 1.2fr 1fr;align-items:center;gap:3px;padding:7px 6px calc(7px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px #00000008}
+  .verde-bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:49px;border:0;background:none;color:var(--sub);font-size:10px;font-weight:650;min-width:0;white-space:nowrap;padding:3px 1px}
+  .verde-bottom-nav button.active{color:#16836f}
+  .verde-bottom-nav .verde-bottom-add{background:#16836f;color:#fff;border-radius:17px;width:45px;height:45px;min-height:45px;justify-self:center}
+  .tool-form{grid-template-columns:minmax(0,1fr)}
+  .tool-form.tool-inline{grid-template-columns:minmax(0,1fr) auto}
+  .tool-panel{padding:14px}.tool-stat{padding:12px 10px}
+  .tool-quick-row .tool-shortcut{font-size:12px}
+}
+html[data-theme=dark] .verde-bottom-nav button.active{color:#80edb9}
+html[data-theme=dark] .home-insight-tag{color:#ffdb8b;background:#41351e}
+html[data-theme=dark] .home-insight-tag.is-danger,html[data-theme=dark] .tool-alert-icon.danger{color:#ff9b96;background:#39262c}
+html[data-theme=dark] .tool-alert-icon.warn{color:#ffdb8b;background:#41351e}
+@media(prefers-reduced-motion:reduce){.tool-progress i{transition:none}}
+
 </style>
 </head>
 <body>
@@ -532,7 +626,7 @@ html[data-theme=dark] [data-home-section=subscriptions] .home-feature-symbol{bac
     const standardCategories=()=>[...incomeCategories.map((name,i)=>({id:`income-default-${i}`,name,kind:'income',image:null})),...expenseCategories.map((name,i)=>({id:`expense-default-${i}`,name,kind:'expense',image:null}))];
     const safeImage=value=>typeof value==='string'&&value.length<180000&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(value)?value:null;
     const entityIcon=(image,fallback='wallet',size='')=>`<span class="entity-avatar ${size}">${safeImage(image)?`<img src="${esc(image)}" alt="">`:icon(fallback)}</span>`;
-    const defaultData=()=>({version:2,settings:{openingBalance:0,openingMonth:`${today.getFullYear()}-01`,carryover:true},accounts:[{id:'main',name:'Conta principal',openingBalance:0,image:null}],categories:standardCategories(),cards:[],entries:[],paidInvoices:{},entryStatuses:{},wishlist:[],bankInbox:[],subscriptions:[],lastEntryAddedAt:null});
+    const defaultData=()=>({version:2,settings:{openingBalance:0,openingMonth:`${today.getFullYear()}-01`,carryover:true},accounts:[{id:'main',name:'Conta principal',openingBalance:0,image:null}],categories:standardCategories(),cards:[],entries:[],paidInvoices:{},entryStatuses:{},wishlist:[],bankInbox:[],subscriptions:[],lastEntryAddedAt:null,financeTools:{balances:[],extraReserve:0,budgets:[],assets:[]}});
     function normalizeData(raw){
       if(!raw||typeof raw!=='object'||!Array.isArray(raw.cards)||!Array.isArray(raw.entries))throw Error('Formato de backup inválido.');
       if(raw.cards.length>250||raw.entries.length>10000||(raw.accounts?.length||0)>100||(raw.categories?.length||0)>300)throw Error('Arquivo acima dos limites de segurança.');
@@ -588,6 +682,7 @@ html[data-theme=dark] [data-home-section=subscriptions] .home-feature-symbol{bac
       if(Array.isArray(raw.wishlist))base.wishlist=raw.wishlist.slice(0,500).filter(w=>w&&typeof w==='object'&&typeof w.name==='string'&&w.name.trim()).map(w=>({id:String(w.id||uid()).slice(0,100),name:w.name.trim().slice(0,100),type:w.type==='need'?'need':'want',priority:['high','medium','low'].includes(w.priority)?w.priority:'medium',cost:Number.isFinite(Number(w.cost))&&Number(w.cost)>=0&&Number(w.cost)<=1e12?Math.round(Number(w.cost)*100)/100:0,saved:Number.isFinite(Number(w.saved))&&Number(w.saved)>=0&&Number(w.saved)<=1e12?Math.round(Number(w.saved)*100)/100:0,target:monthRE.test(w.target)?w.target:'',note:String(w.note||'').slice(0,300),bought:w.bought===true}));
       if(Array.isArray(raw.subscriptions))base.subscriptions=raw.subscriptions.slice(0,200).filter(x=>x&&typeof x.name==='string'&&x.name.trim()).map(x=>({id:String(x.id||uid()).slice(0,100),name:x.name.trim().slice(0,100),image:safeImage(x.image)}));
       if(Array.isArray(raw.bankInbox))base.bankInbox=raw.bankInbox.slice(0,3000).filter(x=>x&&dateRE.test(x.date)&&typeof x.description==='string'&&Number.isFinite(Number(x.amount))&&Number(x.amount)!==0&&Math.abs(Number(x.amount))<=1e12).map(x=>({id:String(x.id||uid()).slice(0,100),date:x.date,description:x.description.slice(0,120),amount:Math.round(Number(x.amount)*100)/100,accountId:base.accounts.some(a=>a.id===x.accountId)?x.accountId:base.accounts[0].id,categoryId:String(x.categoryId||'').slice(0,100),status:['pending','approved','ignored'].includes(x.status)?x.status:'pending',fingerprint:String(x.fingerprint||'').slice(0,200),bankType:String(x.bankType||'').slice(0,80),bankTime:String(x.bankTime||'').slice(0,8),bankMethod:String(x.bankMethod||'').slice(0,80),entryId:String(x.entryId||'').slice(0,100)}));
+      base.financeTools=normalizeFinanceTools(raw.financeTools,base.accounts,base.categories);
       return base;
     }
     let data;
@@ -625,8 +720,8 @@ html[data-theme=dark] [data-home-section=subscriptions] .home-feature-symbol{bac
     function monthStats(month){if(monthCache.has(month))return monthCache.get(month);const rows=entriesForMonth(month);let income=0,outgo=0,credit=0;const perCard={};for(const r of rows){if(r.kind==='income')income+=r.amount;else{outgo+=r.amount;if(r.method==='credit'){credit+=r.amount;perCard[r.cardId]=(perCard[r.cardId]||0)+r.amount}}}const result={rows,income:Math.round(income*100)/100,outgo:Math.round(outgo*100)/100,credit:Math.round(credit*100)/100,net:Math.round((income-outgo)*100)/100,perCard};monthCache.set(month,result);return result}
     function accountBalanceThrough(accountId,month){if(month<data.settings.openingMonth)return null;const account=data.accounts.find(a=>a.id===accountId);if(!account)return null;let result=account.openingBalance;const count=monthsBetween(data.settings.openingMonth,month);if(count>1200)return null;for(let i=0;i<=count;i++)for(const r of monthStats(addMonth(data.settings.openingMonth,i)).rows)if(r.accountId===accountId)result+=r.kind==='income'?r.amount:-r.amount;return Math.round(result*100)/100}
     function balanceThrough(month){if(month<data.settings.openingMonth)return null;let result=data.accounts.reduce((sum,a)=>sum+a.openingBalance,0);const count=monthsBetween(data.settings.openingMonth,month);if(count>1200)return null;for(let i=0;i<=count;i++)result+=monthStats(addMonth(data.settings.openingMonth,i)).net;return Math.round(result*100)/100}
-    function refresh(){monthCache.clear();save();render()}
-    const navItems=[['overview','dashboard','Visão geral'],['transactions','receipt','Lançamentos'],['cards','card','Cartões'],['accounts','wallet','Contas'],['forecast','chart','Planejamento'],['wishlist','wallet','Lista de compras'],['bankInbox','receipt','Conferência'],['settings','settings','Ajustes']];
+    function refresh(){data.financeTools=normalizeFinanceTools(data.financeTools,data.accounts,data.categories);monthCache.clear();save();render()}
+    const navItems=[['overview','dashboard','Visão geral'],['transactions','receipt','Lançamentos'],['cards','card','Cartões'],['accounts','wallet','Contas'],['forecast','chart','Planejamento'],['wishlist','wallet','Lista de compras'],['bankInbox','receipt','Conferência'],['tools','spark','Ferramentas'],['settings','settings','Ajustes']];
     function navButton([id,ico,label]){return `<button class="nav-btn ${view===id?'active':''}" data-view="${id}" aria-current="${view===id?'page':'false'}">${icon(ico)}<span>${label}</span></button>`}
     const quickLinks=[['transactions','receipt','Lançamentos'],['cards','card','Cartões'],['accounts','wallet','Contas'],['forecast','chart','Planejamento'],['wishlist','wallet','Lista de compras'],['bankInbox','receipt','Conferência'],['settings','settings','Ajustes']];
     function lastEntryNote(){const value=data.lastEntryAddedAt;if(!value)return 'Último cadastro: histórico indisponível';if(dateRE.test(value)){const [year,month,day]=value.split('-');return `Último cadastro: ${day}/${month}/${year} (sem horário)`}const d=new Date(value);if(Number.isNaN(d.getTime()))return 'Último cadastro: histórico indisponível';return `Último cadastro: ${new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(d)}`}
@@ -637,7 +732,7 @@ html[data-theme=dark] [data-home-section=subscriptions] .home-feature-symbol{bac
       return `<header class="mobile-wallet-head"><button type="button" class="mobile-wallet-home" data-view="overview" aria-label="Voltar à visão geral"><div class="mobile-wallet-brand"><span class="brand-symbol">${icon('chart',22)}</span><div>verde<span style="opacity:.75">.</span><div class="wallet-sub">Seu dinheiro, organizado</div><div class="wallet-last-entry">${esc(lastEntryNote())}</div></div></div></button><div class="mobile-wallet-actions">${action?`<button type="button" class="mobile-wallet-action" data-action="${action}" aria-label="${label}" title="${label}">${icon('plus',21)}</button>`:''}<label class="mobile-wallet-calendar" title="Selecionar mês" aria-label="Selecionar mês">${icon('calendar',21)}<input type="month" id="mobile-month-picker" value="${esc(selectedMonth)}" aria-label="Selecionar mês e ano"></label>${themeToggle("mobile-wallet-action")}<button type="button" class="mobile-wallet-action" data-view="settings" aria-label="Abrir ajustes" title="Ajustes">${icon('settings',21)}</button></div></header>`;
     }
     function mobileQuickLinks(){return `<nav class="mobile-shortcuts" aria-label="Acesso rápido">${quickLinks.map(([id,ico,label])=>`<button type="button" class="mobile-shortcut ${view===id?'active':''}" data-view="${id}" aria-current="${view===id?'page':'false'}"><span class="mobile-shortcut-icon">${icon(ico,25)}</span><span>${label}</span></button>`).join('')}</nav>`}
-    function renderShell(content){return `<div class="app-shell"><aside class="sidebar"><div class="brand"><span class="brand-symbol">${icon('chart',22)}</span>verde<span class="brand-dot">.</span></div><div class="side-caption">Seu espaço</div><nav class="nav-group" aria-label="Navegação principal">${navItems.map(navButton).join('')}</nav><div class="side-bottom"><div class="side-message">${icon('shield',22)}<div style="margin-top:8px"><strong>Seus dados no seu controle.</strong></div><p>Dados sincronizados com sua conta. Faça backups regularmente.</p></div><button class="button secondary small" type="button" onclick="window.VerdeCloud.signOut()">Sair da conta</button><div class="side-foot">VERDE FINANÇAS • VERSÃO 2.2</div></div></aside><main class="main">${mobileWalletHeader()}<div class="topbar"><span class="crumb">FINANÇAS PESSOAIS / ${esc(navItems.find(n=>n[0]===view)?.[2]||'')}</span>${themeToggle("button secondary small theme-toggle-desktop")}<span class="date-badge">${icon('calendar',13)} ${esc(new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'short',year:'numeric'}).format(today))}</span></div>${mobileQuickLinks()}${content}</main></div>`}
+    function renderShell(content){return `<div class="app-shell"><aside class="sidebar"><div class="brand"><span class="brand-symbol">${icon('chart',22)}</span>verde<span class="brand-dot">.</span></div><div class="side-caption">Seu espaço</div><nav class="nav-group" aria-label="Navegação principal">${navItems.map(navButton).join('')}</nav><div class="side-bottom"><div class="side-message">${icon('shield',22)}<div style="margin-top:8px"><strong>Seus dados no seu controle.</strong></div><p>Dados sincronizados com sua conta. Faça backups regularmente.</p></div><button class="button secondary small" type="button" onclick="window.VerdeCloud.signOut()">Sair da conta</button><div class="side-foot">VERDE FINANÇAS • VERSÃO 3.0</div></div></aside><main class="main">${mobileWalletHeader()}<div class="topbar"><span class="crumb">FINANÇAS PESSOAIS / ${esc(navItems.find(n=>n[0]===view)?.[2]||'')}</span>${themeToggle("button secondary small theme-toggle-desktop")}<span class="date-badge">${icon('calendar',13)} ${esc(new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'short',year:'numeric'}).format(today))}</span></div>${mobileQuickLinks()}${content}</main>${mobileBottomNav()}</div>`}
     function pageHeader(title,desc,button=true){return `<div class="page-title"><div><h1>${title}</h1><p>${desc}</p></div>${button?`<button class="button primary" data-action="add-entry">${icon('plus')} Novo lançamento</button>`:''}</div>`}
     function monthSelector(){return `<div class="month-control" aria-label="Mês selecionado"><button data-action="prev-month" aria-label="Mês anterior">${icon('chevLeft')}</button><strong>${esc(monthLabel(selectedMonth))}</strong><button data-action="next-month" aria-label="Próximo mês">${icon('chevRight')}</button></div>`}
     function metric(title,value,description,ico,clazz,amountClass=''){return `<section class="panel metric"><div class="metric-head"><span>${title}</span><span class="metric-icon ${clazz}">${icon(ico)}</span></div><div class="metric-value ${amountClass}">${money(value)}</div><div class="metric-description">${description}</div></section>`}
@@ -777,9 +872,198 @@ html[data-theme=dark] [data-home-section=subscriptions] .home-feature-symbol{bac
       return `<section class="panel subscriptions-panel upcoming-due-panel" data-home-section="upcoming"><div class="panel-header"><div><h2>Próximos vencimentos</h2><p>Despesas fixas da conta · ${esc(monthLabel(selectedMonth))}</p></div><span class="badge-count">${rows.length}</span></div>
       ${rows.length?`<div class="subscription-grid" aria-label="Próximos vencimentos da conta">${rows.map(r=>`<div class="subscription-tile"><div class="subscription-main"><span class="subscription-logo">${safeImage(r.categoryImage)?`<img src="${esc(r.categoryImage)}" alt="">`:icon('calendar',25)}</span><strong title="${esc(r.description)}">${esc(r.description)}</strong></div><div class="due-tile-details"><strong class="due-tile-amount">${esc(money(r.amount))}</strong><span class="due-tile-date">${esc(showDate(r.date))}</span>${dueBadge(r)}${r.status==='reservado'?'<span class="due-reserved">Reservado</span>':''}</div></div>`).join('')}</div>`:`<div class="subscription-empty"><span class="subscription-empty-icon">${icon('calendar',23)}</span><p>Nenhum vencimento próximo neste mês.</p><span>Despesas fixas da conta ainda não pagas aparecerão aqui.</span></div>`}</section>`;
     }
+    // Verde 3: planning tools. Stored in the existing versioned finance payload.
+    function normalizeFinanceTools(raw,accounts,categories){
+      const r=raw&&typeof raw==='object'?raw:{},num=v=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<=1e12;
+      const rounded=n=>Math.round(n*100)/100;
+      const validDate=d=>typeof d==='string'&&dateRE.test(d)&&!Number.isNaN(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d;
+      const balances=[],budgets=[],assets=[],seen=new Set();
+      for(const x of (Array.isArray(r.balances)?r.balances:[]).slice(0,100)){
+        if(!x||!accounts.some(a=>a.id===x.accountId)||!validDate(x.date)||!num(x.amount)||seen.has(x.accountId))continue;
+        balances.push({accountId:x.accountId,date:x.date,amount:rounded(x.amount)});seen.add(x.accountId);
+      }
+      seen.clear();
+      for(const x of (Array.isArray(r.budgets)?r.budgets:[]).slice(0,300)){
+        if(!x||!categories.some(c=>c.id===x.categoryId&&c.kind==='expense')||!num(x.limit)||x.limit<=0||seen.has(x.categoryId))continue;
+        budgets.push({categoryId:x.categoryId,limit:rounded(x.limit)});seen.add(x.categoryId);
+      }
+      seen.clear();
+      for(const x of (Array.isArray(r.assets)?r.assets:[]).slice(0,1000)){
+        if(!x||typeof x.id!=='string'||!x.id||seen.has(x.id)||typeof x.name!=='string'||!x.name.trim()||!monthRE.test(x.month)||!['asset','debt'].includes(x.kind)||!num(x.amount)||x.amount<0)continue;
+        assets.push({id:x.id.slice(0,100),name:x.name.trim().slice(0,80),month:x.month,kind:x.kind,amount:rounded(x.amount)});seen.add(x.id);
+      }
+      return {balances,budgets,assets,extraReserve:num(r.extraReserve)&&r.extraReserve>=0?rounded(r.extraReserve):0};
+    }
+    const toolTabs=[['cash','wallet','Disponível'],['calendar','calendar','Calendário'],['budget','chart','Orçamentos'],['simulate','spark','Simulador'],['wealth','coins','Patrimônio'],['alerts','info','Alertas'],['report','receipt','Relatório']];
+    let toolTab='cash',calendarSelected='',scenario=null;
+    const realToday=()=>new Date().toLocaleDateString('sv-SE');
+    const sumAmount=rows=>Math.round(rows.reduce((n,r)=>n+r.amount,0)*100)/100;
+    function cashEvents(month){
+      // Actual due dates, not the attribution month. Aggregate credit purchases into invoices.
+      const result=[];
+      for(const reference of [addMonth(month,-1),month]){
+        const rows=monthStats(reference).rows;
+        for(const r of rows){
+          if(r.method==='account'&&ym(r.date)===month)result.push({id:r.id,reference,date:r.date,name:r.description,kind:r.kind,amount:r.amount,status:r.status,method:'account',accountId:r.accountId});
+        }
+        for(const c of data.cards){
+          const due=clamped(addMonth(reference,c.dueDay<=c.closingDay?1:0),c.dueDay);
+          if(ym(due)!==month)continue;
+          const components=rows.filter(r=>r.kind==='expense'&&r.method==='credit'&&r.cardId===c.id);
+          if(!components.length)continue;
+          const amount=sumAmount(components);
+          const paid=data.paidInvoices?.[c.id+'|'+reference]||components.every(r=>r.status==='pago');
+          const open=paid?0:sumAmount(components.filter(r=>r.status!=='pago'));
+          result.push({id:c.id,reference,date:due,name:'Fatura · '+c.name,kind:'expense',amount,openAmount:open,status:paid?'pago':components.every(r=>r.status==='pago'||r.status==='reservado')?'reservado':'pendente',method:'credit',accountId:c.payAccountId});
+        }
+      }
+      return result.sort((a,b)=>a.date.localeCompare(b.date)||a.name.localeCompare(b.name,'pt-BR'));
+    }
+    function cashAvailability(date=realToday()){
+      const month=ym(date),prefs=data.financeTools;
+      const accounts=data.accounts;
+      const fresh=accounts.map(a=>prefs.balances.find(b=>b.accountId===a.id&&b.date===date)).filter(Boolean);
+      const current=fresh.length===accounts.length&&accounts.length>0;
+      const balance=sumAmount(fresh);
+      const obligations=[...cashEvents(addMonth(month,-1)),...cashEvents(month)].filter(r=>r.kind==='expense'&&r.status!=='pago');
+      const commitments=Math.round(obligations.reduce((n,r)=>n+(r.openAmount??r.amount),0)*100)/100;
+      const reserve=prefs.extraReserve||0;
+      return {current,balance,commitments,reserve,available:current?Math.round((balance-commitments-reserve)*100)/100:null,missing:accounts.length-fresh.length,obligations};
+    }
+    const toolMoney=(label,value,note='',tone='')=>'<div class="tool-stat"><span>'+esc(label)+'</span><strong class="'+esc(tone)+'">'+(value===null?'—':esc(money(value)))+'</strong>'+(note?'<small>'+esc(note)+'</small>':'')+'</div>';
+    const toolEmpty=text=>'<div class="tool-empty">'+esc(text)+'</div>';
+    const toolField=(label,body)=>'<label class="tool-field"><span>'+esc(label)+'</span>'+body+'</label>';
+    const toolNumber=(name,val='',min=0,required=true)=>'<input type="number" name="'+esc(name)+'" min="'+min+'" max="1000000000000" step="0.01" inputmode="decimal" '+(required?'required ':'')+'value="'+esc(val)+'" placeholder="0,00">';
+    const toolButton=(text)=>'<button class="button primary" type="submit">'+esc(text)+'</button>';
+    const toolPanel=(title,body,sub='')=>'<section class="panel tool-panel"><div class="panel-header"><div><h2>'+esc(title)+'</h2>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div></div>'+body+'</section>';
+    const toolLink=(key,label,ico)=>'<button type="button" class="tool-shortcut" data-tool-tab="'+esc(key)+'">'+icon(ico,20)+'<span>'+esc(label)+'</span>'+icon('chevRight',15)+'</button>';
+    function commitmentBar(m){
+      const ratio=m.income>0?m.outgo/m.income*100:null;
+      return '<section class="panel home-insights"><div class="home-insight-heading"><div><small>Comprometimento da renda</small><strong>'+(ratio===null?'—':esc(ratio.toLocaleString('pt-BR',{maximumFractionDigits:1}))+'%')+'</strong></div><span class="home-insight-tag '+(ratio!==null&&ratio>=100?'is-danger':'')+'">'+(ratio===null?'Sem receita':ratio>=100?'Déficit':ratio>=80?'Atenção':'Margem prevista')+'</span></div><div class="tool-progress"><i style="width:'+Math.min(100,Math.max(0,ratio||0))+'%;background:'+(ratio!==null&&ratio>=100?'#d65d5d':ratio!==null&&ratio>=80?'#b98637':'#16836f')+'"></i></div><div class="home-insight-footer"><span>Resultado previsto</span><b class="'+(m.net>=0?'positive':'negative')+'">'+esc(money(m.net))+'</b></div></section>';
+    }
+    function homeFinanceTools(){
+      const a=cashAvailability(),alerts=financialAlerts();
+      return '<div class="home-tool-row"><button class="home-cash-link" data-tool-tab="cash"><span>Disponível para gastar</span><strong class="'+(a.available===null?'':a.available>=0?'positive':'negative')+'">'+(a.available===null?'Conferir saldo':esc(money(a.available)))+'</strong><small>'+(a.current?'Após compromissos e reserva':'Informe os saldos de hoje')+'</small></button><button class="home-alert-link" data-tool-tab="alerts" aria-label="Abrir alertas financeiros">'+icon('info',23)+'<b>'+alerts.length+'</b><span>Alertas</span></button></div><div class="tool-quick-row">'+toolLink('calendar','Calendário','calendar')+toolLink('budget','Orçamentos','chart')+'</div>';
+    }
+    function cashTool(){
+      const a=cashAvailability(),today=realToday(),p=data.financeTools;
+      return '<div class="tool-stat-grid">'+toolMoney('Disponível estimado',a.available,a.current?'Até o fim deste mês':'Confira todos os saldos de hoje',a.available!==null&&a.available<0?'negative':'positive')+toolMoney('Saldo informado hoje',a.current?a.balance:null,'Contas cadastradas')+toolMoney('Compromissos não pagos',a.commitments,'Mês anterior e atual')+toolMoney('Reserva adicional',a.reserve,'Não vinculada a despesas')+'</div>'+
+        toolPanel('Conferência de saldo',data.accounts.map(ac=>{const b=p.balances.find(x=>x.accountId===ac.id);return '<form class="tool-form tool-inline" data-finance-form="balance" data-account="'+esc(ac.id)+'"><div class="tool-form-label"><b>'+esc(ac.name)+'</b><small>'+(b?'Último saldo: '+esc(money(b.amount))+' · '+esc(showDate(b.date)):'Sem saldo conferido')+'</small></div>'+toolField('Saldo bancário de hoje',toolNumber('amount',b?.date===today?b.amount:'',-1e12))+toolButton('Confirmar')+'</form>'}).join('')+'<form class="tool-form tool-inline" data-finance-form="reserve">'+toolField('Reserva adicional (não incluída nas contas a pagar)',toolNumber('amount',p.extraReserve))+toolButton('Salvar')+'</form>','Use o saldo disponível real do banco, após os pagamentos efetuados.')+
+        toolPanel('Como calculamos','<p class="tool-note">Saldo conferido hoje menos despesas ainda não pagas com vencimento no mês anterior e no atual, incluindo faturas uma vez, menos a reserva adicional. Valores já reservados para uma conta entram somente como compromisso. Não inclua na reserva adicional dinheiro já excluído do saldo informado. Receitas futuras não são tratadas como disponíveis. Marque os pagamentos no aplicativo para manter a estimativa correta. Débitos anteriores ao mês passado e despesas não cadastradas não estão incluídos.</p><button class="button secondary" data-tool-tab="calendar">Ver calendário</button>');
+    }
+    function calendarTool(){
+      const m=selectedMonth,events=cashEvents(m),date=calendarSelected.startsWith(m+'-')?calendarSelected:(ym(realToday())===m?realToday():m+'-01');
+      const start=new Date(m+'-01T12:00:00').getDay(),n=daysIn(m);
+      const cells=Array.from({length:start+n},(_,i)=>{if(i<start)return '<span></span>';const d=m+'-'+pad(i-start+1),list=events.filter(x=>x.date===d);return '<button class="tool-day '+(date===d?'is-selected':'')+'" type="button" data-tool-day="'+d+'" aria-pressed="'+(date===d)+'" aria-label="'+showDate(d)+', '+list.length+' movimentos"><span>'+(i-start+1)+'</span><span class="tool-day-dots">'+(list.some(x=>x.kind==='income')?'<i class="in"></i>':'')+(list.some(x=>x.kind==='expense')?'<i class="out"></i>':'')+'</span></button>'}).join('');
+      const list=events.filter(x=>x.date===date),through=events.filter(x=>x.date<=date),net=sumAmount(through.filter(x=>x.kind==='income'))-sumAmount(through.filter(x=>x.kind==='expense'));
+      const snap=cashAvailability(),future=events.filter(x=>x.status!=='pago'&&x.date>=realToday()&&x.date<=date);
+      const estimate=snap.current&&ym(realToday())===m&&date>=realToday()?snap.balance+sumAmount(future.filter(x=>x.kind==='income'))-future.filter(x=>x.kind==='expense').reduce((n,x)=>n+(x.openAmount??x.amount),0):null;
+      return toolPanel('Calendário financeiro','<div class="tool-calendar-week">'+['D','S','T','Q','Q','S','S'].map(x=>'<span>'+x+'</span>').join('')+'</div><div class="tool-calendar-grid">'+cells+'</div><div class="tool-calendar-legend"><span><i class="in"></i> Receitas</span><span><i class="out"></i> Despesas</span></div>',monthLabel(m)+' · datas reais de vencimento')+
+        '<div class="tool-stat-grid">'+toolMoney('Fluxo previsto até '+showDate(date).slice(0,5),net,'Entradas − saídas desde o dia 1',net<0?'negative':'positive')+(estimate===null?'':toolMoney('Saldo projetado no dia',estimate,'A partir do saldo conferido de hoje',estimate<0?'negative':'positive'))+'</div>'+
+        toolPanel('Movimentos de '+showDate(date),list.length?list.map(x=>'<div class="tool-list-row"><div><b>'+esc(x.name)+'</b><small>'+esc(x.method==='credit'?'Fatura · ':'')+esc(x.status==='pago'?'Pago':x.status==='reservado'?'Reservado':'Pendente')+'</small></div><strong class="'+(x.kind==='income'?'positive':'negative')+'">'+(x.kind==='income'?'+ ':'− ')+esc(money(x.amount))+'</strong></div>').join(''):toolEmpty('Nenhum movimento nesta data.'),'Crédito agrupado por fatura.');
+    }
+    function categoryAmounts(month){
+      const map=new Map();for(const r of monthStats(month).rows)if(r.kind==='expense')map.set(r.categoryId,(map.get(r.categoryId)||0)+r.amount);return map;
+    }
+    function budgetRows(month){
+      const spent=categoryAmounts(month);
+      return data.categories.filter(c=>c.kind==='expense').map(c=>({id:c.id,name:c.name,spent:Math.round((spent.get(c.id)||0)*100)/100,limit:data.financeTools.budgets.find(b=>b.categoryId===c.id)?.limit||0})).sort((a,b)=>b.limit-a.limit||b.spent-a.spent||a.name.localeCompare(b.name,'pt-BR'));
+    }
+    function budgetTool(){
+      const rows=budgetRows(selectedMonth),configured=rows.filter(r=>r.limit>0);
+      return '<div class="tool-stat-grid">'+toolMoney('Limites definidos',configured.reduce((n,r)=>n+r.limit,0),'Categorias com orçamento')+toolMoney('Despesas previstas',configured.reduce((n,r)=>n+r.spent,0),'Nas categorias com limite')+'</div>'+
+      toolPanel('Orçamento por categoria',rows.map(r=>{const percent=r.limit?r.spent/r.limit*100:0;return '<form class="tool-budget-row" data-finance-form="budget" data-category="'+esc(r.id)+'"><div class="tool-budget-heading"><b>'+esc(r.name)+'</b><span>'+esc(money(r.spent))+(r.limit?' / '+esc(money(r.limit)):'')+'</span></div>'+(r.limit?'<div class="tool-progress"><i style="width:'+Math.min(100,percent)+'%;background:'+(percent>=100?'#d65d5d':percent>=80?'#b98637':'#16836f')+'"></i></div><small>'+esc(Math.round(percent)+'% comprometido')+(percent>100?' · Acima do limite':'')+'</small>':'<small>Sem limite definido</small>')+'<div class="tool-inline-input">'+toolField('Limite mensal',toolNumber('amount',r.limit||''))+toolButton('Salvar')+'</div></form>'}).join('')||toolEmpty('Cadastre categorias de despesas.'),'Limites recorrentes · '+monthLabel(selectedMonth)+'. Digite zero para retirar um limite. Compras no crédito entram por categoria no mês de referência, sem somar a fatura novamente.');
+    }
+    function simulateRows(sc){
+      const months=Array.from({length:sc.horizon},(_,i)=>addMonth(sc.start,i));let accumulated=0;
+      return months.map((m,i)=>{
+        const original=monthStats(m).net;
+        let delta=0;
+        if(sc.type==='single')delta=i===0?-sc.amount:0;
+        if(sc.type==='fixed')delta=-sc.amount;
+        if(sc.type==='installment')delta=i<sc.parts?-installmentValue(sc.amount,i,sc.parts):0;
+        if(sc.type==='income')delta=sc.amount;
+        if(sc.type==='payoff'){
+          const removed=monthStats(m).rows.filter(r=>r.id===sc.entry&&r.kind==='expense'&&r.repeat==='installments'&&r.status!=='pago'&&!(r.method==='credit'&&data.paidInvoices?.[r.cardId+'|'+m])).reduce((n,r)=>n+r.amount,0);
+          delta=removed-(i===0?sc.amount:0);
+        }
+        accumulated=Math.round((accumulated+delta)*100)/100;
+        const base=balanceThrough(m);
+        return {month:m,original,delta:Math.round(delta*100)/100,net:Math.round((original+delta)*100)/100,accumulated:base===null?null:Math.round((base+accumulated)*100)/100};
+      });
+    }
+    function simulatorTool(){
+      const sc=scenario||{type:'installment',amount:'',parts:6,start:selectedMonth,horizon:12,entry:''},eligible=data.entries.filter(e=>e.kind==='expense'&&e.repeat==='installments');
+      const choices=[['single','Compra à vista'],['installment','Compra parcelada'],['fixed','Nova despesa mensal'],['income','Receita mensal adicional'],['payoff','Quitar parcelamento']];
+      const form='<form class="tool-form" data-finance-form="simulate">'+toolField('Cenário','<select name="type">'+options(choices,sc.type)+'</select>')+toolField('Valor (total da compra, valor mensal ou quitação)',toolNumber('amount',sc.amount))+toolField('Número de parcelas (para compra parcelada)','<input name="parts" type="number" min="1" max="120" step="1" value="'+esc(sc.parts)+'" required>')+toolField('Mês inicial','<input type="month" name="start" required value="'+esc(sc.start)+'">')+toolField('Horizonte','<select name="horizon">'+options([['6','6 meses'],['12','12 meses'],['24','24 meses']],sc.horizon)+'</select>')+toolField('Parcelamento (somente para quitação)','<select name="entry"><option value="">Selecione se for quitar</option>'+options(eligible.map(e=>[e.id,e.description]),sc.entry)+'</select>')+toolButton('Simular')+'</form>';
+      if(!scenario)return toolPanel('Simule antes de decidir',form,'Nenhuma simulação modifica seus lançamentos reais.');
+      const rows=simulateRows(sc),last=rows[rows.length-1],bad=rows.find(r=>r.net<0);
+      return toolPanel('Simule antes de decidir',form,'Nenhuma simulação modifica seus lançamentos reais.')+'<div class="tool-stat-grid">'+toolMoney('Saldo mensal inicial',rows[0].net,'Após a simulação',rows[0].net<0?'negative':'positive')+toolMoney('Saldo acumulado final',last.accumulated,'Ao fim do horizonte',last.accumulated!==null&&last.accumulated<0?'negative':'positive')+'</div>'+toolPanel('Impacto mês a mês','<p class="tool-note">'+(bad?'Primeiro mês com resultado negativo: '+esc(monthLabel(bad.month))+'.':'Nenhum mês negativo neste cenário.')+'</p><div class="tool-table-wrap"><table class="tool-table"><thead><tr><th>Mês</th><th>Antes</th><th>Depois</th><th>Acumulado</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(monthLabel(r.month))+'</td><td>'+esc(money(r.original))+'</td><td class="'+(r.net<0?'negative':'positive')+'">'+esc(money(r.net))+'</td><td>'+(r.accumulated===null?'—':esc(money(r.accumulated)))+'</td></tr>').join('')+'</tbody></table></div><p class="tool-note">Na quitação, o custo informado substitui as parcelas não pagas a partir do mês inicial. Juros, descontos e tarifas precisam estar incluídos no valor informado. As datas seguem a competência mensal da previsão do aplicativo.</p>');
+    }
+    function wealthSummary(month){const list=data.financeTools.assets.filter(x=>x.month===month),assets=sumAmount(list.filter(x=>x.kind==='asset')),debt=sumAmount(list.filter(x=>x.kind==='debt'));return {list,assets,debt,net:assets-debt}}
+    function wealthTool(){
+      const w=wealthSummary(selectedMonth),months=[...new Set(data.financeTools.assets.map(x=>x.month))].sort().reverse();
+      return '<div class="tool-stat-grid">'+toolMoney('Patrimônio líquido',w.list.length?w.net:null,'Bens e investimentos − dívidas',w.net<0?'negative':'positive')+toolMoney('Ativos',w.assets)+toolMoney('Dívidas',w.debt)+'</div>'+toolPanel('Patrimônio de '+monthLabel(selectedMonth),(w.list.length?w.list.map(x=>'<div class="tool-list-row"><div><b>'+esc(x.name)+'</b><small>'+(x.kind==='asset'?'Ativo':'Dívida')+'</small></div><strong class="'+(x.kind==='asset'?'positive':'negative')+'">'+esc(money(x.amount))+'</strong><button class="button ghost small" data-finance-delete="'+esc(x.id)+'" aria-label="Excluir '+esc(x.name)+'">'+icon('trash',16)+'</button></div>').join(''):toolEmpty('Adicione a posição patrimonial deste mês.'))+'<form class="tool-form" data-finance-form="asset">'+toolField('Nome','<input name="name" maxlength="80" required placeholder="Ex.: imóvel, investimento, financiamento">')+toolField('Tipo','<select name="kind"><option value="asset">Bem ou investimento</option><option value="debt">Dívida ou financiamento</option></select>')+toolField('Valor atual',toolNumber('amount'))+toolButton('Adicionar')+'</form><button class="button secondary small" data-finance-copy>Copiar posição anterior (se vazio)</button>','Posições manuais mensais, independentes do saldo e da previsão. Use o saldo devedor atual, não a soma de todas as prestações.')+toolPanel('Evolução patrimonial',months.length?months.map(m=>{const a=wealthSummary(m);return '<div class="tool-list-row"><b>'+esc(monthLabel(m))+'</b><strong class="'+(a.net<0?'negative':'positive')+'">'+esc(money(a.net))+'</strong></div>'}).join(''):toolEmpty('A evolução aparece ao registrar as posições mensais.'));
+    }
+    function financialAlerts(date=realToday()){
+      const month=ym(date),result=[],end=new Date(Date.parse(date+'T12:00:00Z')+6*86400000).toISOString().slice(0,10);
+      const events=[...cashEvents(addMonth(month,-1)),...cashEvents(month),...cashEvents(addMonth(month,1))];
+      for(const r of events.filter(r=>r.kind==='expense'&&r.status!=='pago'&&r.date<=end)){
+        result.push({tone:r.date<date?'danger':'warn',title:r.name,detail:(r.date<date?'Vencido em ':'Vence em ')+showDate(r.date)+' · '+money(r.openAmount??r.amount),tab:'calendar',date:r.date});
+      }
+      for(const r of budgetRows(month))if(r.limit&&r.spent>=r.limit*.8)result.push({tone:r.spent>=r.limit?'danger':'warn',title:r.name,detail:Math.round(r.spent/r.limit*100)+'% do orçamento comprometido',tab:'budget'});
+      for(let i=0;i<3;i++){const m=addMonth(month,i),x=monthStats(m);if(x.net<0)result.push({tone:'danger',title:'Déficit previsto',detail:monthLabel(m)+' · '+money(x.net),tab:'report',month:m})}
+      for(const r of monthStats(month).rows.filter(r=>r.repeat==='installments'&&r.count>1&&r.index===r.count))result.push({tone:'good',title:r.description,detail:'Última parcela neste mês · '+money(r.amount),tab:'report',month});
+      return result;
+    }
+    function alertsTool(){
+      const alerts=financialAlerts();
+      return toolPanel('Central de alertas',alerts.length?alerts.map(a=>'<button class="tool-alert" data-tool-tab="'+esc(a.tab)+'" '+(a.date?'data-tool-date="'+esc(a.date)+'"':a.month?'data-tool-month="'+esc(a.month)+'"':'')+'><span class="tool-alert-icon '+a.tone+'">'+icon(a.tone==='good'?'check':'info',19)+'</span><span><b>'+esc(a.title)+'</b><small>'+esc(a.detail)+'</small></span>'+icon('chevRight',17)+'</button>').join(''):toolEmpty('Tudo em dia nos períodos monitorados.'),'Alertas internos, atualizados ao abrir o aplicativo. Inclui vencidos desde o mês anterior e contas dos próximos sete dias. Não são notificações push.');
+    }
+    function reportTool(){
+      const m=selectedMonth,x=monthStats(m),prev=monthStats(addMonth(m,-1)),categories=budgetRows(m).filter(r=>r.spent>0).sort((a,b)=>b.spent-a.spent);
+      const paid=x.rows.filter(r=>r.kind==='expense'&&(r.status==='pago'||r.method==='credit'&&data.paidInvoices?.[r.cardId+'|'+m]));
+      const receipts=x.rows.filter(r=>r.kind==='income'&&r.status==='pago');
+      return '<div class="tool-stat-grid">'+toolMoney('Receitas previstas',x.income)+toolMoney('Despesas previstas',x.outgo)+toolMoney('Resultado previsto',x.net,'Economia projetada',x.net<0?'negative':'positive')+toolMoney('Variação das despesas',x.outgo-prev.outgo,'Comparado ao mês anterior')+toolMoney('Receitas marcadas pagas',sumAmount(receipts))+toolMoney('Despesas marcadas pagas',sumAmount(paid))+'</div>'+toolPanel('Seu mês em números','<div class="tool-report-summary"><span>Margem prevista</span><strong>'+(x.income>0?esc((x.net/x.income*100).toLocaleString('pt-BR',{maximumFractionDigits:1}))+'%':'—')+'</strong></div><p class="tool-note">Relatório gerado automaticamente a partir dos lançamentos do mês de referência. Pagamentos dependem das marcações feitas no app; não equivalem a uma conciliação bancária completa.</p>',monthLabel(m))+toolPanel('Distribuição das despesas',categories.length?categories.map(r=>'<div class="tool-category"><div><b>'+esc(r.name)+'</b><span>'+esc(money(r.spent))+'</span></div><div class="tool-progress"><i style="width:'+Math.min(100,x.outgo?r.spent/x.outgo*100:0)+'%"></i></div></div>').join(''):toolEmpty('Sem despesas neste período.'));
+    }
+    function financeToolsPage(){
+      const titles={cash:'Disponível para gastar',calendar:'Calendário financeiro',budget:'Orçamento mensal',simulate:'Simulador',wealth:'Patrimônio',alerts:'Alertas financeiros',report:'Relatório mensal'};
+      const content={cash:cashTool,calendar:calendarTool,budget:budgetTool,simulate:simulatorTool,wealth:wealthTool,alerts:alertsTool,report:reportTool}[toolTab]();
+      return '<div class="tool-page"><div class="tool-page-head"><div><small>VERDE · PLANEJAMENTO</small><h1>'+esc(titles[toolTab])+'</h1></div><span class="tool-month">'+esc(monthLabel(selectedMonth))+'</span></div><div class="tool-tabs" role="group" aria-label="Ferramentas financeiras">'+toolTabs.map(([key,ico,label])=>'<button type="button" data-tool-tab="'+key+'" class="'+(toolTab===key?'active':'')+'" aria-pressed="'+(toolTab===key)+'">'+icon(ico,17)+'<span>'+label+'</span></button>').join('')+'</div>'+content+'</div>';
+    }
+    function morePage(){
+      return '<div class="tool-page"><div class="tool-page-head"><div><small>VERDE FINANÇAS</small><h1>Mais</h1></div></div>'+toolPanel('Seu espaço',quickLinks.filter(([id])=>!['transactions','forecast'].includes(id)).map(([id,ico,label])=>'<button class="tool-shortcut" data-view="'+id+'">'+icon(ico,20)+'<span>'+esc(label)+'</span>'+icon('chevRight',15)+'</button>').join(''))+toolPanel('Ferramentas',toolTabs.map(([k,i,l])=>toolLink(k,l,i)).join(''))+'<button class="button secondary wide" type="button" onclick="window.VerdeCloud.signOut()">Sair da conta</button></div>';
+    }
+    function mobileBottomNav(){
+      const links=[['overview','dashboard','Início'],['transactions','receipt','Lançamentos'],['add','plus','Novo'],['forecast','chart','Planejamento'],['more','settings','Mais']];
+      return '<nav class="verde-bottom-nav" aria-label="Navegação principal">'+links.map(([id,ico,label])=>id==='add'?'<button class="verde-bottom-add" data-action="add-entry" aria-label="Novo lançamento">'+icon(ico,25)+'</button>':'<button data-view="'+id+'" class="'+((view===id||id==='more'&&!['overview','transactions','forecast'].includes(view))?'active':'')+'" '+((view===id)?'aria-current="page"':'')+'>'+icon(ico,21)+'<span>'+label+'</span></button>').join('')+'</nav>';
+    }
+    function handleFinanceForm(form){
+      const key=form.dataset.financeForm,values=Object.fromEntries(new FormData(form)),p=data.financeTools;
+      const n=Number(values.amount),validAmount=values.amount!==''&&Number.isFinite(n)&&Math.abs(n)<=1e12;
+      if(!validAmount||(key!=='balance'&&n<0)){toast('Informe um valor válido.');return}
+      const amount=Math.round(n*100)/100;
+      if(key==='balance'){
+        const id=form.dataset.account;if(!data.accounts.some(a=>a.id===id))return;
+        p.balances=p.balances.filter(x=>x.accountId!==id);p.balances.push({accountId:id,date:realToday(),amount});
+      }else if(key==='reserve')p.extraReserve=amount;
+      else if(key==='budget'){
+        const id=form.dataset.category;if(!data.categories.some(c=>c.id===id&&c.kind==='expense'))return;
+        p.budgets=p.budgets.filter(x=>x.categoryId!==id);if(amount>0)p.budgets.push({categoryId:id,limit:amount});
+      }else if(key==='asset'){
+        if(p.assets.length>=1000){toast('Limite de registros patrimoniais atingido.');return}
+        const name=String(values.name||'').trim().slice(0,80);if(!name||!['asset','debt'].includes(values.kind)){toast('Informe nome e tipo.');return}
+        p.assets.push({id:uid(),name,month:selectedMonth,kind:values.kind,amount});
+      }else if(key==='simulate'){
+        const parts=Number(values.parts),horizon=Number(values.horizon);
+        if(!['single','fixed','installment','income','payoff'].includes(values.type)||!monthRE.test(values.start)||!Number.isInteger(parts)||parts<1||parts>120||![6,12,24].includes(horizon)||values.type==='payoff'&&!data.entries.some(e=>e.id===values.entry&&e.kind==='expense'&&e.repeat==='installments')){toast('Revise os dados da simulação.');return}
+        scenario={type:values.type,amount,parts,start:values.start,horizon,entry:values.entry};render();return;
+      }else return;
+      refresh();toast('Informações salvas.');
+    }
     function overview(){
       const m=monthStats(selectedMonth),balance=balanceThrough(selectedMonth),showCarry=data.settings.carryover;const display=showCarry?balance:m.net;
-      return `${pageHeader('Visão geral','Um panorama do seu dinheiro, hoje e nos próximos meses.')}<div class="control-row">${monthSelector()}<span class="muted">${selectedMonth===thisMonth?'Você está vendo o mês atual.':'Visualizando o período selecionado.'} <button class="subtle-link" data-action="current-month">Ir para hoje</button></span></div>${showCarry&&balance===null?'<div class="warning">O mês escolhido está antes do saldo inicial. Ajuste o mês-base em Ajustes para calcular o acumulado.</div>':''}${bankCarousel()}<div class="grid metrics">${metric('Entradas do mês',m.income,'Receitas previstas','arrowDown','green','positive')}${metric('Saídas do mês',m.outgo,'Contas + faturas','arrowUp','red','negative')}</div><div class="home-feature-deck" aria-label="Seções da tela inicial">${installmentsPanel()}${upcomingDuePanel()}${subscriptionsPanel()}</div>`;
+      return `${pageHeader('Visão geral','Um panorama do seu dinheiro, hoje e nos próximos meses.')}<div class="control-row">${monthSelector()}<span class="muted">${selectedMonth===thisMonth?'Você está vendo o mês atual.':'Visualizando o período selecionado.'} <button class="subtle-link" data-action="current-month">Ir para hoje</button></span></div>${showCarry&&balance===null?'<div class="warning">O mês escolhido está antes do saldo inicial. Ajuste o mês-base em Ajustes para calcular o acumulado.</div>':''}${bankCarousel()}<div class="grid metrics">${metric('Entradas do mês',m.income,'Receitas previstas','arrowDown','green','positive')}${metric('Saídas do mês',m.outgo,'Contas + faturas','arrowUp','red','negative')}</div><div class="home-feature-deck" aria-label="Seções da tela inicial">${installmentsPanel()}${upcomingDuePanel()}${subscriptionsPanel()}</div>${commitmentBar(m)}${homeFinanceTools()}`;
     }
     function filteredRows(){const rows=monthStats(selectedMonth).rows;return rows.filter(r=>(filter==='all'||r.kind===filter)&&`${r.description} ${r.category} ${r.cardName||''}`.toLocaleLowerCase('pt-BR').includes(search.toLocaleLowerCase('pt-BR')))}
     function transactionsList(){const rows=filteredRows();return `<div class="panel-header"><div><h2>Lançamentos do período</h2><p>${rows.length} ocorrência${rows.length===1?'':'s'} encontrada${rows.length===1?'':'s'}</p></div><span class="badge-count">${monthLabel(selectedMonth)}</span></div>${rows.length?`<div class="item-list">${rows.map(rowHTML).join('')}</div>`:emptyHTML('Nenhum lançamento encontrado','Tente mudar os filtros ou registre uma nova receita ou despesa.')}`}
@@ -924,7 +1208,7 @@ html[data-theme=dark] [data-home-section=subscriptions] .home-feature-symbol{bac
       }
       apply();
     }
-    function render(){const content=view==='statement'?statementPage():{overview,transactions,cards,accounts,forecast,wishlist,bankInbox,settings,installmentSummary}[view]();app.innerHTML=renderShell(content);if(view==='overview')setupHomeSections()}
+    function render(){const content=view==='statement'?statementPage():{overview,transactions,cards,accounts,forecast,wishlist,bankInbox,settings,installmentSummary,tools:financeToolsPage,more:morePage}[view]();app.innerHTML=renderShell(content);if(view==='overview')setupHomeSections()}
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
     window.addEventListener('focus',()=>render());
     setInterval(()=>{if(!document.hidden&&!dialog.open)render()},60000);
@@ -1021,6 +1305,10 @@ html[data-theme=dark] [data-home-section=subscriptions] .home-feature-symbol{bac
     function addDemo(){if(!confirm('Adicionar lançamentos de DEMONSTRAÇÃO ao seu controle? Eles serão somados aos seus lançamentos reais, caso existam.'))return;const cardId=uid(),m=thisMonth;data.cards.push({id:cardId,name:'Cartão exemplo',brand:'Visa',limit:4500,closingDay:25,dueDay:5,color:'green',payAccountId:data.accounts[0].id,image:null});const seed=[['Salário • exemplo','income',3500,'Salário','account','monthly',1,'05'],['Aluguel • exemplo','expense',1050,'Moradia','account','monthly',1,'10'],['Mercado • exemplo','expense',480,'Alimentação','account','once',1,'12'],['Streaming • exemplo','expense',39.9,'Assinaturas','credit','monthly',1,'07'],['Notebook • exemplo','expense',1800,'Compras','credit','installments',6,'15'],['Freelance • exemplo','income',600,'Renda extra','account','once',1,'20']];for(const [description,kind,amount,category,method,repeat,installments,d] of seed)data.entries.push({id:uid(),description,kind,amount,date:`${m}-${d}`,category,categoryId:data.categories.find(c=>c.name===category&&c.kind===kind)?.id,method,accountId:data.accounts[0].id,cardId:method==='credit'?cardId:null,repeat,installments,endMonth:null,invoiceMode:'auto',firstInvoiceMonth:null});refresh();view='overview';selectedMonth=m;render();toast('Dados de exemplo adicionados. Eles não são valores reais.')}
     app.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-statement-type]')){e.preventDefault();e.target.click()}});
     app.addEventListener('click',e=>{
+      const tool=e.target.closest('[data-tool-tab]');if(tool){const k=tool.dataset.toolTab;if(!toolTabs.some(t=>t[0]===k))return;const was=view==='tools';toolTab=k;view='tools';if(tool.dataset.toolDate&&dateRE.test(tool.dataset.toolDate)){calendarSelected=tool.dataset.toolDate;selectedMonth=ym(calendarSelected)}else if(tool.dataset.toolMonth&&monthRE.test(tool.dataset.toolMonth))selectedMonth=tool.dataset.toolMonth;render();if(!was)window.scrollTo({top:0,behavior:'instant'});return}
+      const dayBtn=e.target.closest('[data-tool-day]');if(dayBtn){calendarSelected=dayBtn.dataset.toolDay;render();return}
+      const assetBtn=e.target.closest('[data-finance-delete]');if(assetBtn){if(confirm('Remover este registro patrimonial?')){data.financeTools.assets=data.financeTools.assets.filter(x=>x.id!==assetBtn.dataset.financeDelete);refresh()}return}
+      if(e.target.closest('[data-finance-copy]')){const p=data.financeTools;if(p.assets.some(x=>x.month===selectedMonth)){toast('Este mês já possui registros.');return}const previous=p.assets.filter(x=>x.month<selectedMonth).map(x=>x.month).sort().pop();if(!previous){toast('Nenhuma posição anterior.');return}const copy=p.assets.filter(x=>x.month===previous);if(p.assets.length+copy.length>1000){toast('Limite de registros atingido.');return}p.assets.push(...copy.map(x=>({...x,id:uid(),month:selectedMonth})));refresh();toast('Posição copiada. Atualize os valores se necessário.');return}
       if(e.target.closest('[data-action="toggle-theme"]')){const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('verde-theme',next)}catch(e){}document.querySelector('meta[name="theme-color"]').content=next==='dark'?'#101c17':'#0e9c78';render();return}
       const ib=e.target.closest('[data-inbox-filter]');if(ib){inboxFilter=ib.dataset.inboxFilter;render();return}
       const wf=e.target.closest('[data-wish-filter]');if(wf){wishFilter=wf.dataset.wishFilter;render();return}
@@ -1157,7 +1445,7 @@ html[data-theme=dark] [data-home-section=subscriptions] .home-feature-symbol{bac
       else if(e.target.id==='statement-sort'){statementSort=e.target.value;render()}
       else if(e.target.id==='statement-status'){statementStatus=e.target.value;render()}
     });
-    app.addEventListener('submit',e=>{if(e.target.id!=='settings-form')return;e.preventDefault();const f=Object.fromEntries(new FormData(e.target));if(!monthRE.test(f.openingMonth)){toast('Mês-base inválido.');return}data.settings.openingMonth=f.openingMonth;refresh();toast('Mês-base salvo.')});
+    app.addEventListener('submit',e=>{if(e.target.matches('[data-finance-form]')){e.preventDefault();handleFinanceForm(e.target);return}if(e.target.id!=='settings-form')return;e.preventDefault();const f=Object.fromEntries(new FormData(e.target));if(!monthRE.test(f.openingMonth)){toast('Mês-base inválido.');return}data.settings.openingMonth=f.openingMonth;refresh();toast('Mês-base salvo.')});
     document.getElementById('bank-csv-file').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;if(file.size>1024*1024){toast('CSV acima de 1 MB.');return}try{const rows=parseBankCSV(await file.text());if(!rows.length){toast('Nenhuma movimentação válida encontrada.');return}const existing=new Set(data.bankInbox.map(x=>x.fingerprint));let added=0;for(const x of rows){const fingerprint=[x.date,x.description.toLowerCase().replace(/\s+/g,' '),x.amount,x.bankType,x.bankTime].join('|');if(existing.has(fingerprint))continue;existing.add(fingerprint);data.bankInbox.push({id:uid(),...x,accountId:data.accounts[0].id,categoryId:'',status:'pending',fingerprint,entryId:''});added++}refresh();toast(added+' movimentação(ões) importada(s) para revisão.')}catch(err){toast(err.message||'Erro ao importar CSV.')}});
     document.getElementById('backup-file').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;if(file.size>5*1024*1024){toast('Backup acima do limite de 5 MB.');return}try{const parsed=normalizeData(JSON.parse(await file.text()));if(!confirm(`Importar ${parsed.entries.length} lançamentos e ${parsed.cards.length} cartões? Isso SUBSTITUIRÁ os dados atuais da sua conta online.`))return;data=parsed;selectedMonth=thisMonth;view='overview';search='';refresh();toast('Backup importado com sucesso.')}catch(err){toast(`Não foi possível importar: ${err.message||'arquivo inválido'}`)}});
     // Financial calendar for Verde IA. Reuse the same calculated occurrences as the UI.
