@@ -174,14 +174,14 @@ input,select,textarea{font-weight:450}
 .subscription-empty-icon{display:grid;place-items:center;width:45px;height:45px;border-radius:15px;background:#e8f5ed;color:#07956b}
 .subscription-empty p{margin:0;font-weight:750;color:#294b38}.subscription-empty span:not(.subscription-empty-icon){font-size:12px;color:#829487;line-height:1.5}.subscription-empty button{margin-top:6px}
 @media(max-width:390px){.subscription-grid{gap:7px;grid-auto-columns:calc((100% - 14px)/3)}.subscription-tile{padding:13px 5px}.subscription-logo{width:50px;height:50px}.subscription-main strong{font-size:11px}}
- .grid.metrics:has(+ .installments-panel){grid-template-columns:repeat(2,minmax(0,1fr))}.installments-panel{margin-bottom:19px}.installment-progress{display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#0b8662;background:#e3f6eb;border-radius:20px;padding:5px 10px;font-variant-numeric:tabular-nums}
+ .grid.metrics:has(+ .home-feature-deck){grid-template-columns:repeat(2,minmax(0,1fr))}.installments-panel{margin-bottom:19px}.installment-progress{display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#0b8662;background:#e3f6eb;border-radius:20px;padding:5px 10px;font-variant-numeric:tabular-nums}
 .installment-details{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;max-width:100%;min-width:0}.installment-amount{font-size:10px;font-weight:750;line-height:1.2;color:#5b7566;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}.installments-panel .subscription-tile{gap:6px}.installments-panel .installment-progress{padding:3px 9px;font-size:11px}.installments-panel .installment-progress{position:relative;animation:installment-text-pulse 2.2s ease-in-out infinite}.installments-panel .installment-progress::before{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(17,181,121,.3);animation:installment-badge-pulse 2.2s ease-out infinite;pointer-events:none}@keyframes installment-text-pulse{0%,100%{color:#0b8662}50%{color:#11b579;text-shadow:0 0 5px rgba(17,181,121,.65),0 0 15px rgba(17,181,121,.48),0 0 24px rgba(17,181,121,.24)}}@keyframes installment-badge-pulse{0%{box-shadow:0 0 0 0 rgba(17,181,121,.3)}65%,100%{box-shadow:0 0 0 6px rgba(17,181,121,0)}}@media(prefers-reduced-motion:reduce){.installments-panel .installment-progress,.installments-panel .installment-progress::before{animation:none}}
-.grid.metrics:has(+ .installments-panel)>.metric:last-child{grid-column:auto;min-height:123px}.grid.metrics:has(+ .installments-panel)>.metric{min-width:0;display:flex;flex-direction:column;justify-content:space-between}.grid.metrics:has(+ .installments-panel) .metric-head{gap:4px;min-width:0}.grid.metrics:has(+ .installments-panel) .metric-head>span:first-child{min-width:0}.grid.metrics:has(+ .installments-panel) .metric-icon{flex-shrink:0}.grid.metrics:has(+ .installments-panel) .metric-value{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-@media(max-width:760px){.grid.metrics:has(+ .installments-panel){align-items:stretch}.grid.metrics:has(+ .installments-panel)>.metric{padding:14px 12px;min-height:136px}.grid.metrics:has(+ .installments-panel) .metric-head{font-size:11px}.grid.metrics:has(+ .installments-panel) .metric-value{font-size:clamp(15px,4.1vw,20px);letter-spacing:-.6px;line-height:1.2;margin:10px 0 5px}.grid.metrics:has(+ .installments-panel) .metric-description{font-size:10px;line-height:1.3}}
-@media(max-width:380px){.grid.metrics:has(+ .installments-panel)>.metric{padding:12px 9px}.grid.metrics:has(+ .installments-panel) .metric-head{font-size:10px}.grid.metrics:has(+ .installments-panel) .metric-icon{width:26px;height:26px}.grid.metrics:has(+ .installments-panel) .metric-value{font-size:clamp(13px,4vw,16px)}.installments-panel .installment-amount{font-size:9px}}
+.grid.metrics:has(+ .home-feature-deck)>.metric:last-child{grid-column:auto;min-height:123px}.grid.metrics:has(+ .home-feature-deck)>.metric{min-width:0;display:flex;flex-direction:column;justify-content:space-between}.grid.metrics:has(+ .home-feature-deck) .metric-head{gap:4px;min-width:0}.grid.metrics:has(+ .home-feature-deck) .metric-head>span:first-child{min-width:0}.grid.metrics:has(+ .home-feature-deck) .metric-icon{flex-shrink:0}.grid.metrics:has(+ .home-feature-deck) .metric-value{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.grid.metrics:has(+ .home-feature-deck){align-items:stretch}.grid.metrics:has(+ .home-feature-deck)>.metric{padding:14px 12px;min-height:136px}.grid.metrics:has(+ .home-feature-deck) .metric-head{font-size:11px}.grid.metrics:has(+ .home-feature-deck) .metric-value{font-size:clamp(15px,4.1vw,20px);letter-spacing:-.6px;line-height:1.2;margin:10px 0 5px}.grid.metrics:has(+ .home-feature-deck) .metric-description{font-size:10px;line-height:1.3}}
+@media(max-width:380px){.grid.metrics:has(+ .home-feature-deck)>.metric{padding:12px 9px}.grid.metrics:has(+ .home-feature-deck) .metric-head{font-size:10px}.grid.metrics:has(+ .home-feature-deck) .metric-icon{width:26px;height:26px}.grid.metrics:has(+ .home-feature-deck) .metric-value{font-size:clamp(13px,4vw,16px)}.installments-panel .installment-amount{font-size:9px}}
  .installment-summary-list{display:flex;flex-direction:column}.installment-summary-item{display:flex;align-items:center;gap:12px;padding:15px 0;border-top:1px solid #e8eee9;min-width:0}.installment-summary-item:first-child{border-top:0}.installment-summary-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}.installment-summary-body strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.installment-summary-body span{font-size:11px;color:#7a8c80}.installment-summary-values{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;flex-shrink:0}.installment-summary-values strong{font-size:13px;color:#b94c4b}.installment-summary-values span{font-size:10px;color:#718678}@media(max-width:380px){.installment-summary-item{gap:8px}.installment-summary-values strong{font-size:12px}.installment-summary-body span{font-size:10px}}
 .installment-summary-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;font-size:11px;font-weight:650;color:#728779}.installment-eye{flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;border:1px solid #dcece1;border-radius:9px;background:#f0f8f2;color:#0a9469;cursor:pointer;transition:transform .2s,background .2s,color .2s,border-color .2s}.installment-eye:hover{background:#d9f3e4;transform:scale(1.08)}.installment-eye:focus-visible{outline:2px solid #0a9469;outline-offset:2px}.installment-summary-item{transition:opacity .24s,background .24s,filter .24s}.installment-summary-item.is-summary-hidden{opacity:.55;background:#f5f6f5}.is-summary-hidden .installment-summary-body strong{text-decoration:line-through;text-decoration-color:#b2bcb5}.is-summary-hidden .installment-eye{color:#9b6c6c;background:#f7eeee;border-color:#eadcdc}.summary-hidden-label{font-size:9px!important;color:#a36666!important;font-weight:750}.installment-total-animated{animation:installment-total-pop .36s cubic-bezier(.2,.85,.25,1) both}.installment-summary-totals .panel{transition:box-shadow .3s}.installment-summary-totals .panel:has(.installment-total-animated){animation:installment-panel-glow .55s ease-out}@keyframes installment-total-pop{0%{opacity:.5;transform:translateY(7px) scale(.96)}65%{opacity:1;transform:translateY(-2px) scale(1.025)}100%{opacity:1;transform:translateY(0) scale(1)}}@keyframes installment-panel-glow{0%{box-shadow:0 0 0 2px #7bdfad55}100%{box-shadow:0 4px 20px #253b2a05}}@media(prefers-reduced-motion:reduce){.installment-total-animated,.installment-summary-totals .panel:has(.installment-total-animated){animation:none}.installment-eye,.installment-summary-item{transition:none}}@media(max-width:380px){.installment-summary-item{gap:6px}.installment-eye{width:25px;flex-basis:25px}.installment-summary-item>.entity-avatar{width:30px;height:30px}}
-.grid.metrics:has(+ .installments-panel) .metric-value{animation:installment-text-pulse 2.2s ease-in-out infinite}.grid.metrics:has(+ .installments-panel) .metric-value.negative{animation-name:expense-text-pulse}@keyframes expense-text-pulse{0%,100%{color:#d7554e;text-shadow:none}50%{color:#ef7469;text-shadow:0 0 5px rgba(215,85,78,.65),0 0 15px rgba(215,85,78,.48),0 0 24px rgba(215,85,78,.24)}}@media(prefers-reduced-motion:reduce){.grid.metrics:has(+ .installments-panel) .metric-value{animation:none}}.installment-summary-totals{gap:14px;align-items:stretch}.installment-summary-card.bank-tile{min-height:166px;max-width:none;width:100%;padding:18px 20px;border-radius:20px;cursor:default;box-shadow:0 9px 22px rgba(14,54,38,.12)}.installment-summary-card.bank-tile:hover{transform:none}.installment-summary-card.bank-tile:after{width:170px;height:170px;border-width:32px;right:-86px;top:-75px}.installment-summary-card .bank-tile-top,.installment-summary-card .bank-tile-foot{min-width:0}.installment-summary-card .bank-tile-top>span:first-child{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:650;min-width:0}.installment-summary-card .bank-tile-center small{font-size:11px}.installment-summary-card .bank-tile-center strong{font-size:clamp(20px,3.4vw,29px);letter-spacing:-.7px;line-height:1.15;overflow-wrap:anywhere;margin-top:5px}.installment-summary-card .bank-tile-foot span{font-size:10px;line-height:1.35;max-width:calc(100% - 26px)}.installment-summary-card .bank-tile-foot svg{flex-shrink:0}.summary-card-chip{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.1);padding:4px 7px;border-radius:20px;font-size:10px!important;white-space:nowrap;max-width:48%;overflow:hidden;text-overflow:ellipsis}@media(max-width:600px){.installment-summary-totals{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.installment-summary-card.bank-tile{min-height:147px;padding:13px 12px;border-radius:17px}.installment-summary-card .bank-tile-top>span:first-child{font-size:10px;gap:4px}.installment-summary-card .bank-tile-top svg{width:14px;height:14px;flex-shrink:0}.installment-summary-card .bank-tile-center strong{font-size:clamp(17px,4.1vw,24px);letter-spacing:-.6px}.installment-summary-card .bank-tile-center small{font-size:10px}.installment-summary-card .bank-tile-foot span{font-size:9px}.summary-card-chip{font-size:9px!important;padding:3px 5px}}@media(max-width:350px){.installment-summary-totals{gap:7px}.installment-summary-card.bank-tile{padding:12px 9px}.installment-summary-card .bank-tile-center strong{font-size:16px}.summary-card-chip{display:none}}
+.grid.metrics:has(+ .home-feature-deck) .metric-value{animation:installment-text-pulse 2.2s ease-in-out infinite}.grid.metrics:has(+ .home-feature-deck) .metric-value.negative{animation-name:expense-text-pulse}@keyframes expense-text-pulse{0%,100%{color:#d7554e;text-shadow:none}50%{color:#ef7469;text-shadow:0 0 5px rgba(215,85,78,.65),0 0 15px rgba(215,85,78,.48),0 0 24px rgba(215,85,78,.24)}}@media(prefers-reduced-motion:reduce){.grid.metrics:has(+ .home-feature-deck) .metric-value{animation:none}}.installment-summary-totals{gap:14px;align-items:stretch}.installment-summary-card.bank-tile{min-height:166px;max-width:none;width:100%;padding:18px 20px;border-radius:20px;cursor:default;box-shadow:0 9px 22px rgba(14,54,38,.12)}.installment-summary-card.bank-tile:hover{transform:none}.installment-summary-card.bank-tile:after{width:170px;height:170px;border-width:32px;right:-86px;top:-75px}.installment-summary-card .bank-tile-top,.installment-summary-card .bank-tile-foot{min-width:0}.installment-summary-card .bank-tile-top>span:first-child{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:650;min-width:0}.installment-summary-card .bank-tile-center small{font-size:11px}.installment-summary-card .bank-tile-center strong{font-size:clamp(20px,3.4vw,29px);letter-spacing:-.7px;line-height:1.15;overflow-wrap:anywhere;margin-top:5px}.installment-summary-card .bank-tile-foot span{font-size:10px;line-height:1.35;max-width:calc(100% - 26px)}.installment-summary-card .bank-tile-foot svg{flex-shrink:0}.summary-card-chip{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.1);padding:4px 7px;border-radius:20px;font-size:10px!important;white-space:nowrap;max-width:48%;overflow:hidden;text-overflow:ellipsis}@media(max-width:600px){.installment-summary-totals{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.installment-summary-card.bank-tile{min-height:147px;padding:13px 12px;border-radius:17px}.installment-summary-card .bank-tile-top>span:first-child{font-size:10px;gap:4px}.installment-summary-card .bank-tile-top svg{width:14px;height:14px;flex-shrink:0}.installment-summary-card .bank-tile-center strong{font-size:clamp(17px,4.1vw,24px);letter-spacing:-.6px}.installment-summary-card .bank-tile-center small{font-size:10px}.installment-summary-card .bank-tile-foot span{font-size:9px}.summary-card-chip{font-size:9px!important;padding:3px 5px}}@media(max-width:350px){.installment-summary-totals{gap:7px}.installment-summary-card.bank-tile{padding:12px 9px}.installment-summary-card .bank-tile-center strong{font-size:16px}.summary-card-chip{display:none}}
 .installment-summary-card .bank-tile-center strong{font-size:clamp(17px,3.1vw,27px);font-variant-numeric:tabular-nums;letter-spacing:-.65px;white-space:nowrap;overflow-wrap:normal}.installment-summary-card .bank-tile-center{min-width:0}.installment-eye{display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important;line-height:0!important;vertical-align:middle;box-sizing:border-box}.installment-eye svg{display:block;flex:0 0 auto;margin:0;transform:none}@media(max-width:600px){.installment-summary-card .bank-tile-center strong{font-size:clamp(15px,3.7vw,21px)}}@media(max-width:350px){.installment-summary-card .bank-tile-center strong{font-size:15px}}
 /* Ambos os valores usam a mesma tipografia, sem ajuste automático por cartão. */
 .installment-summary-totals>.installment-summary-card .bank-tile-center>strong{font-size:26px!important;font-weight:750!important;line-height:1.2!important;letter-spacing:-.8px!important;font-family:inherit!important;font-variant-numeric:tabular-nums!important;-webkit-text-size-adjust:100%;text-size-adjust:100%;display:block;max-width:100%;white-space:nowrap}
@@ -215,12 +215,12 @@ input,select,textarea{font-weight:450}
 .bank-carousel>.bank-tile .bank-tile-top .bank-eye{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0}
 @media(max-width:420px){.bank-carousel>.bank-tile .bank-tile-center strong{font-size:clamp(26px,7.4vw,36px)}.bank-carousel>.bank-tile .bank-tile-foot>span{font-size:11px}}
 /* Centralização dos indicadores de entradas e saídas na visão geral. */
-.grid.metrics:has(+ .installments-panel)>.metric{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.grid.metrics:has(+ .installments-panel)>.metric .metric-head{position:relative;width:100%;justify-content:center;min-height:38px;padding:0 40px;text-align:center;box-sizing:border-box}
-.grid.metrics:has(+ .installments-panel)>.metric .metric-head>span:first-child{display:block;width:100%;text-align:center}
-.grid.metrics:has(+ .installments-panel)>.metric .metric-icon{position:absolute;right:0;top:50%;transform:translateY(-50%)}
-.grid.metrics:has(+ .installments-panel)>.metric .metric-value,.grid.metrics:has(+ .installments-panel)>.metric .metric-description{width:100%;text-align:center}
-@media(max-width:420px){.grid.metrics:has(+ .installments-panel)>.metric .metric-head{padding:0 29px;min-height:30px;font-size:11px}.grid.metrics:has(+ .installments-panel)>.metric .metric-icon{width:28px;height:28px;border-radius:9px}.grid.metrics:has(+ .installments-panel)>.metric .metric-icon svg{width:16px;height:16px}}
+.grid.metrics:has(+ .home-feature-deck)>.metric{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.grid.metrics:has(+ .home-feature-deck)>.metric .metric-head{position:relative;width:100%;justify-content:center;min-height:38px;padding:0 40px;text-align:center;box-sizing:border-box}
+.grid.metrics:has(+ .home-feature-deck)>.metric .metric-head>span:first-child{display:block;width:100%;text-align:center}
+.grid.metrics:has(+ .home-feature-deck)>.metric .metric-icon{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.grid.metrics:has(+ .home-feature-deck)>.metric .metric-value,.grid.metrics:has(+ .home-feature-deck)>.metric .metric-description{width:100%;text-align:center}
+@media(max-width:420px){.grid.metrics:has(+ .home-feature-deck)>.metric .metric-head{padding:0 29px;min-height:30px;font-size:11px}.grid.metrics:has(+ .home-feature-deck)>.metric .metric-icon{width:28px;height:28px;border-radius:9px}.grid.metrics:has(+ .home-feature-deck)>.metric .metric-icon svg{width:16px;height:16px}}
 html[data-theme=dark] :root{color:#e0eee6;background:#1c3027}
 html[data-theme=dark] .side-caption{color:#a8bcb0}
 html[data-theme=dark] .side-foot{color:#a8bcb0}
@@ -386,11 +386,11 @@ html[data-theme=dark] .mobile-wallet-head{background:linear-gradient(135deg,#124
 html[data-theme=dark] .positive{color:#64e6ad!important}html[data-theme=dark] .negative{color:#ff9690!important}
 html[data-theme=dark] .bank-tile-center strong.is-positive{color:white}
 html[data-theme=dark] .subscription-logo{background:#f2f7f3;color:#087b50}
-html[data-theme=dark] .installment-progress,html[data-theme=dark] .grid.metrics:has(+ .installments-panel) .metric-value:not(.negative){animation-name:dark-green-pulse}
-html[data-theme=dark] .grid.metrics:has(+ .installments-panel) .metric-value.negative{animation-name:dark-red-pulse}
+html[data-theme=dark] .installment-progress,html[data-theme=dark] .grid.metrics:has(+ .home-feature-deck) .metric-value:not(.negative){animation-name:dark-green-pulse}
+html[data-theme=dark] .grid.metrics:has(+ .home-feature-deck) .metric-value.negative{animation-name:dark-red-pulse}
 @keyframes dark-green-pulse{0%,100%{color:#6be5ae}50%{color:#a4ffd0;text-shadow:0 0 12px #36d99588}}
 @keyframes dark-red-pulse{0%,100%{color:#ff9c98}50%{color:#ffc2be;text-shadow:0 0 12px #ff797988}}
-@media(prefers-reduced-motion:reduce){html[data-theme=dark] .installment-progress,html[data-theme=dark] .grid.metrics:has(+ .installments-panel) .metric-value{animation:none}}
+@media(prefers-reduced-motion:reduce){html[data-theme=dark] .installment-progress,html[data-theme=dark] .grid.metrics:has(+ .home-feature-deck) .metric-value{animation:none}}
 .theme-toggle-desktop{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-left:auto;margin-right:10px}
 @media(max-width:760px){.theme-toggle-desktop{display:none}.mobile-wallet-actions{gap:4px}.mobile-wallet-actions .mobile-wallet-action,.mobile-wallet-actions .mobile-wallet-calendar{width:34px;height:34px;border-radius:11px}.mobile-wallet-brand{min-width:0}.mobile-wallet-home{min-width:0;flex:1}.wallet-last-entry{overflow-wrap:anywhere}}
 @media(max-width:360px){.mobile-wallet-actions .mobile-wallet-action,.mobile-wallet-actions .mobile-wallet-calendar{width:30px;height:32px}.mobile-wallet-actions svg{width:17px;height:17px}}
@@ -445,6 +445,43 @@ html[data-theme=dark] .upcoming-due-panel .due-reserved{color:#ffdb8b}
 [data-home-section][data-collapsed=true]>.home-section-content{grid-template-rows:0fr;opacity:0}
 [data-home-section][data-collapsed=true]>.panel-header p,[data-home-section][data-collapsed=true]>.panel-header>:not(:first-child){display:none}
 @media(prefers-reduced-motion:reduce){[data-home-section]>.panel-header,[data-home-section] .home-section-toggle svg,[data-home-section] .home-section-content{transition:none!important}}
+
+
+/* Modern compact home cards. Only the active card occupies a full row. */
+.home-feature-deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 20px;align-items:start;min-width:0}
+.home-feature-deck[data-focused=true]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.home-feature-deck>[data-home-section]{margin:0!important;min-width:0;padding:0;overflow:hidden;border-radius:21px;align-self:stretch;background:var(--card);border:1px solid var(--line);box-shadow:0 5px 16px #16392709}
+.home-feature-deck>[data-home-section][data-expanded=true]{grid-column:1/-1;box-shadow:0 8px 24px #16392712;animation:homeFeatureReveal .28s cubic-bezier(.2,.75,.25,1) both}
+.home-feature-toggle{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;position:relative;width:100%;min-height:116px;background:none;color:var(--ink);border:0;padding:13px 6px 11px;font:inherit;text-align:center;cursor:pointer;transition:background .2s,transform .2s}
+.home-feature-toggle:active{transform:scale(.97)}
+.home-feature-toggle:focus-visible{outline-offset:-4px;border-radius:19px}
+.home-feature-symbol{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:#e5f6ed;color:#0b9364;flex:none}
+[data-home-section=upcoming] .home-feature-symbol{background:#fff3de;color:#a86a15}
+[data-home-section=subscriptions] .home-feature-symbol{background:#eae8fb;color:#7258ba}
+.home-feature-copy{display:flex;flex-direction:column;gap:4px;min-width:0;max-width:100%}
+.home-feature-name{font-size:12px;font-weight:750;letter-spacing:-.2px;line-height:1.2;overflow-wrap:anywhere}
+.home-feature-count{font-size:11px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums;line-height:1.2}
+.home-feature-arrow{display:none;color:var(--sub);flex:none}
+.home-feature-deck[data-focused=true]>[data-expanded=false] .home-feature-toggle{flex-direction:row;min-height:70px;gap:8px;text-align:left;padding:9px 10px}
+.home-feature-deck[data-focused=true]>[data-expanded=false] .home-feature-symbol{width:32px;height:32px;border-radius:11px}
+.home-feature-deck[data-focused=true]>[data-expanded=false] .home-feature-symbol svg{width:18px;height:18px}
+.home-feature-deck>[data-expanded=true] .home-feature-toggle{flex-direction:row;min-height:70px;justify-content:flex-start;gap:11px;text-align:left;padding:13px 15px}
+.home-feature-deck>[data-expanded=true] .home-feature-name{font-size:16px}
+.home-feature-deck>[data-expanded=true] .home-feature-arrow{display:flex;margin-left:auto;transform:rotate(90deg)}
+.home-feature-deck>[data-expanded=true] .home-feature-count{font-size:11px}
+.home-feature-body[hidden]{display:none!important}
+.home-feature-inner{padding:0 14px 14px;min-width:0;animation:homeFeatureReveal .25s ease both}
+.home-feature-details{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:8px;flex-wrap:wrap}
+.home-feature-details p{font-size:11px;color:var(--sub);margin:0;line-height:1.4}
+.home-feature-details button{margin-left:auto}
+.home-feature-deck .subscription-footnote{margin-top:7px}
+html[data-theme=dark] .home-feature-toggle{color:#e0eee6}
+html[data-theme=dark] .home-feature-symbol{background:#214637;color:#80edb9}
+html[data-theme=dark] [data-home-section=upcoming] .home-feature-symbol{background:#41351e;color:#ffdb8b}
+html[data-theme=dark] [data-home-section=subscriptions] .home-feature-symbol{background:#352b50;color:#c7b8ff}
+@keyframes homeFeatureReveal{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:360px){.home-feature-deck{gap:7px}.home-feature-name{font-size:11px}.home-feature-count{font-size:10px}.home-feature-toggle{min-height:108px;padding-inline:4px}}
+@media(prefers-reduced-motion:reduce){.home-feature-toggle,.home-feature-deck>[data-home-section],.home-feature-inner{animation:none!important;transition:none!important}}
 
 </style>
 </head>
@@ -734,8 +771,7 @@ html[data-theme=dark] .upcoming-due-panel .due-reserved{color:#ffdb8b}
     }
     function overview(){
       const m=monthStats(selectedMonth),balance=balanceThrough(selectedMonth),showCarry=data.settings.carryover;const display=showCarry?balance:m.net;
-      const latest=m.rows.slice(0,5);const months=Array.from({length:6},(_,i)=>addMonth(selectedMonth,i));
-      return `${pageHeader('Visão geral','Um panorama do seu dinheiro, hoje e nos próximos meses.')}<div class="control-row">${monthSelector()}<span class="muted">${selectedMonth===thisMonth?'Você está vendo o mês atual.':'Visualizando o período selecionado.'} <button class="subtle-link" data-action="current-month">Ir para hoje</button></span></div>${showCarry&&balance===null?'<div class="warning">O mês escolhido está antes do saldo inicial. Ajuste o mês-base em Ajustes para calcular o acumulado.</div>':''}${bankCarousel()}<div class="grid metrics">${metric('Entradas do mês',m.income,'Receitas previstas','arrowDown','green','positive')}${metric('Saídas do mês',m.outgo,'Contas + faturas','arrowUp','red','negative')}</div>${installmentsPanel()}${upcomingDuePanel()}<div class="grid two">${subscriptionsPanel()}<section class="panel" data-home-section="recent"><div class="panel-header"><div><h2>Últimos movimentos do mês</h2><p>Lançamentos e parcelas previstos</p></div><button class="subtle-link" data-view="transactions">Ver todos →</button></div>${latest.length?`<div class="item-list">${latest.map(rowHTML).join('')}</div>`:emptyHTML('Tudo começa com um lançamento','Adicione uma receita ou despesa para começar a organizar suas finanças.')}</section></div><div class="grid two section-space"><section class="panel" data-home-section="cards"><div class="panel-header"><div><h2>Seus cartões</h2><p>Faturas previstas em ${esc(monthLabel(selectedMonth))}</p></div><button class="subtle-link" data-view="cards">Gerenciar →</button></div>${data.cards.length?data.cards.slice(0,3).map(c=>`<div class="card-small">${miniCard(c)}<div class="details"><strong>${esc(c.name)}</strong><p>Fatura prevista</p><em>${money(m.perCard[c.id]||0)}</em></div></div>`).join(''):emptyHTML('Nenhum cartão cadastrado','Cadastre um cartão para organizar suas compras e parcelas.','add-card','Adicionar cartão')}</section><section class="panel" data-home-section="month-summary"><div class="panel-header"><div><h2>Como está o seu mês?</h2><p>Composição das saídas previstas</p></div>${icon('spark',19)}</div>${m.outgo>0?`<div style="font-size:27px;font-weight:850;letter-spacing:-1px">${money(m.outgo)}</div><p class="muted" style="font-size:12px">Total programado para sair neste mês.</p><div class="progress-wrap" style="display:flex"><div class="progress-fill" style="width:${(m.credit/m.outgo*100).toFixed(2)}%"></div><div style="background:#e0e6ef;flex:1"></div></div><div class="legend"><span><i></i> Cartões ${money(m.credit)}</span><span><i style="background:#b5c4d2"></i> Conta ${money(m.outgo-m.credit)}</span></div><div class="tips" style="margin-top:23px">${icon('info',14)} Compras no crédito entram como saída no mês atribuído à parcela, sem contagem dupla.</div>`:emptyHTML('Sem despesas previstas','Suas despesas aparecerão aqui à medida que você cadastrar movimentos.',null)}</section></div>`;
+      return `${pageHeader('Visão geral','Um panorama do seu dinheiro, hoje e nos próximos meses.')}<div class="control-row">${monthSelector()}<span class="muted">${selectedMonth===thisMonth?'Você está vendo o mês atual.':'Visualizando o período selecionado.'} <button class="subtle-link" data-action="current-month">Ir para hoje</button></span></div>${showCarry&&balance===null?'<div class="warning">O mês escolhido está antes do saldo inicial. Ajuste o mês-base em Ajustes para calcular o acumulado.</div>':''}${bankCarousel()}<div class="grid metrics">${metric('Entradas do mês',m.income,'Receitas previstas','arrowDown','green','positive')}${metric('Saídas do mês',m.outgo,'Contas + faturas','arrowUp','red','negative')}</div><div class="home-feature-deck" aria-label="Seções da tela inicial">${installmentsPanel()}${upcomingDuePanel()}${subscriptionsPanel()}</div>`;
     }
     function filteredRows(){const rows=monthStats(selectedMonth).rows;return rows.filter(r=>(filter==='all'||r.kind===filter)&&`${r.description} ${r.category} ${r.cardName||''}`.toLocaleLowerCase('pt-BR').includes(search.toLocaleLowerCase('pt-BR')))}
     function transactionsList(){const rows=filteredRows();return `<div class="panel-header"><div><h2>Lançamentos do período</h2><p>${rows.length} ocorrência${rows.length===1?'':'s'} encontrada${rows.length===1?'':'s'}</p></div><span class="badge-count">${monthLabel(selectedMonth)}</span></div>${rows.length?`<div class="item-list">${rows.map(rowHTML).join('')}</div>`:emptyHTML('Nenhum lançamento encontrado','Tente mudar os filtros ou registre uma nova receita ou despesa.')}`}
@@ -795,43 +831,56 @@ html[data-theme=dark] .upcoming-due-panel .due-reserved{color:#ffdb8b}
       dialog.showModal();
     }
     // Local visual preferences only; no financial record is changed.
-    const homeSectionKeys=['installments','upcoming','subscriptions','recent','cards','month-summary'];
-    const homeCollapsed=new Set();
-    try{
-      const saved=JSON.parse(localStorage.getItem('verde-home-collapsed-v1')||'[]');
-      if(Array.isArray(saved))saved.filter(k=>homeSectionKeys.includes(k)).forEach(k=>homeCollapsed.add(k));
-    }catch(e){}
-    function setHomeCollapsed(panel,button,body,collapsed){
-      panel.dataset.collapsed=String(collapsed);
-      button.setAttribute('aria-expanded',String(!collapsed));
-      body.inert=collapsed;
-      body.setAttribute('aria-hidden',String(collapsed));
-    }
+    // Home feature deck: all compact initially; exactly one expanded at a time.
+    const homeSectionKeys=['installments','upcoming','subscriptions'];
+    let homeFeatureFocus=null;
     function setupHomeSections(){
-      for(const panel of app.querySelectorAll('[data-home-section]')){
-        const key=panel.dataset.homeSection;
-        if(!homeSectionKeys.includes(key))continue;
-        const header=panel.querySelector(':scope > .panel-header'),heading=header?.querySelector('h2');
-        if(!heading||!header)continue;
-        const body=document.createElement('div');body.className='home-section-content';body.id='home-section-'+key;
-        const inner=document.createElement('div');inner.className='home-section-content-inner';
-        while(header.nextSibling)inner.append(header.nextSibling);
-        body.append(inner);panel.append(body);
-        const button=document.createElement('button');button.type='button';button.className='home-section-toggle';button.setAttribute('aria-controls',body.id);
-        const arrow=document.createElementNS('http://www.w3.org/2000/svg','svg');arrow.setAttribute('viewBox','0 0 24 24');arrow.setAttribute('width','17');arrow.setAttribute('height','17');arrow.setAttribute('fill','none');arrow.setAttribute('stroke','currentColor');arrow.setAttribute('stroke-width','2');arrow.setAttribute('stroke-linecap','round');arrow.setAttribute('stroke-linejoin','round');arrow.setAttribute('aria-hidden','true');
-        const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','m6 9 6 6 6-6');arrow.append(path);
-        const label=document.createElement('span');label.textContent=heading.textContent;
-        button.append(arrow,label);heading.replaceChildren(button);
-        setHomeCollapsed(panel,button,body,homeCollapsed.has(key));
-        const toggle=()=>{
-          const collapsed=!homeCollapsed.has(key);
-          if(collapsed)homeCollapsed.add(key);else homeCollapsed.delete(key);
-          setHomeCollapsed(panel,button,body,collapsed);
-          try{localStorage.setItem('verde-home-collapsed-v1',JSON.stringify([...homeCollapsed]))}catch(e){}
-        };
-        button.addEventListener('click',toggle);
-        header.addEventListener('click',e=>{if(!e.target.closest('button,a,input,select,label,[role="button"]')){button.focus({preventScroll:true});toggle()}});
+      const deck=app.querySelector('.home-feature-deck');if(!deck)return;
+      const panels=[];
+      const meta={
+        installments:{title:'Parcelas ativas',short:'Parcelas',ico:'receipt'},
+        upcoming:{title:'Próximos vencimentos',short:'Vencimentos',ico:'calendar'},
+        subscriptions:{title:'Minhas assinaturas',short:'Assinaturas',ico:'repeat'}
+      };
+      for(const panel of deck.querySelectorAll('[data-home-section]')){
+        const key=panel.dataset.homeSection,info=meta[key];if(!info)continue;
+        const oldHeader=panel.querySelector(':scope > .panel-header');if(!oldHeader)continue;
+        const body=document.createElement('div');body.className='home-feature-body';body.id='home-feature-'+key;
+        const inner=document.createElement('div');inner.className='home-feature-inner';
+        while(oldHeader.nextSibling)inner.append(oldHeader.nextSibling);
+        const details=document.createElement('div');details.className='home-feature-details';
+        const description=oldHeader.querySelector('p');if(description)details.append(description);
+        const action=oldHeader.querySelector('button');if(action)details.append(action);
+        inner.prepend(details);body.append(inner);
+        const count=key==='subscriptions'?inner.querySelectorAll('.subscription-status.is-active').length:inner.querySelectorAll('.subscription-tile').length;
+        const button=document.createElement('button');button.type='button';button.className='home-feature-toggle';button.setAttribute('aria-controls',body.id);
+        // Icon markup is generated by the app's static icon helper, not from user data.
+        button.innerHTML='<span class="home-feature-symbol">'+icon(info.ico,21)+'</span><span class="home-feature-copy"><span class="home-feature-name"></span><span class="home-feature-count"></span></span><span class="home-feature-arrow">'+icon('chevRight',17)+'</span>';
+        button.querySelector('.home-feature-name').textContent=info.title;
+        button.querySelector('.home-feature-count').textContent=count+' '+(key==='installments'?(count===1?'parcela':'parcelas'):key==='upcoming'?(count===1?'conta':'contas'):(count===1?'ativa':'ativas'));
+        oldHeader.replaceWith(button);panel.append(body);
+        panels.push({panel,button,body,key,info});
+        button.addEventListener('click',()=>{
+          homeFeatureFocus=homeFeatureFocus===key?null:key;
+          apply();
+          // Preserve the user's scroll position when the active tile changes rows.
+          if(homeFeatureFocus===key){const rect=panel.getBoundingClientRect();if(rect.top<0||rect.top>window.innerHeight-100)panel.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+        });
       }
+      function apply(){
+        deck.dataset.focused=String(!!homeFeatureFocus);
+        for(const {panel,button,body,key,info} of panels){
+          const expanded=key===homeFeatureFocus;
+          panel.dataset.expanded=String(expanded);
+          button.setAttribute('aria-expanded',String(expanded));button.setAttribute('aria-label',info.title);
+          button.querySelector('.home-feature-name').textContent=expanded?info.title:info.short;
+          body.inert=!expanded;body.setAttribute('aria-hidden',String(!expanded));
+          body.hidden=!expanded;
+        }
+        if(homeFeatureFocus){const selected=panels.find(x=>x.key===homeFeatureFocus);if(selected)deck.append(selected.panel)}
+        else for(const key of homeSectionKeys){const p=panels.find(x=>x.key===key);if(p)deck.append(p.panel)}
+      }
+      apply();
     }
     function render(){const content=view==='statement'?statementPage():{overview,transactions,cards,accounts,forecast,wishlist,bankInbox,settings,installmentSummary}[view]();app.innerHTML=renderShell(content);if(view==='overview')setupHomeSections()}
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
