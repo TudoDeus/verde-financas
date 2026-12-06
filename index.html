@@ -587,6 +587,8 @@ html[data-theme=dark] .tool-alert-icon.warn{color:#ffdb8b;background:#41351e}
 
 .wealth-chart{border-bottom:1px solid var(--line);margin-bottom:8px;padding:0 0 12px}.wealth-chart svg{display:block;width:100%;max-height:190px;color:var(--sub)}.wealth-chart>div{display:flex;justify-content:space-between;padding:0 8px}.tool-period{display:flex;justify-content:flex-start}.tool-period .month-control{max-width:100%}
 @media(max-width:360px){.tool-list-row:has([data-finance-edit]){flex-wrap:wrap}.tool-list-row:has([data-finance-edit])>div{flex-basis:100%}}
+.sidebar{overflow-y:auto;scrollbar-width:thin}.tool-tabs button:active,.tool-shortcut:active,.home-cash-link:active,.home-alert-link:active{transform:scale(.985)}.tool-stat strong,.home-cash-link strong{font-weight:740}.tool-tabs button,.tool-shortcut,.home-cash-link,.home-alert-link{transition:transform .16s ease,background .16s ease}
+@media(prefers-reduced-motion:reduce){.tool-tabs button,.tool-shortcut,.home-cash-link,.home-alert-link{transition:none}}
 </style>
 </head>
 <body>
@@ -1015,6 +1017,12 @@ html[data-theme=dark] .tool-alert-icon.warn{color:#ffdb8b;background:#41351e}
       for(const r of events.filter(r=>r.kind==='expense'&&r.status!=='pago'&&r.date<=end)){
         result.push({tone:r.date<date?'danger':'warn',title:r.name,detail:(r.date<date?'Vencido em ':'Vence em ')+showDate(r.date)+' · '+money(r.openAmount??r.amount),tab:'calendar',date:r.date});
       }
+      // Subscription reminders are informational components of the existing invoice, never separate cash commitments.
+      for(const ref of [addMonth(month,-1),month,addMonth(month,1)])for(const r of monthStats(ref).rows){
+        if(r.kind!=='expense'||r.method!=='credit'||r.status==='pago'||data.paidInvoices?.[r.cardId+'|'+ref]||r.date<date||r.date>end)continue;
+        if(subscriptionKey(r.category)!=='assinaturas'&&!(data.subscriptions||[]).some(x=>subscriptionKey(x.name)===subscriptionKey(r.description)))continue;
+        result.push({tone:'warn',title:'Assinatura · '+r.description,detail:'Incluída na fatura de '+showDate(r.date)+' · '+money(r.amount),tab:'calendar',date:r.date});
+      }
       for(const r of budgetRows(month))if(r.limit&&r.spent>=r.limit*.8)result.push({tone:r.spent>=r.limit?'danger':'warn',title:r.name,detail:Math.round(r.spent/r.limit*100)+'% do orçamento comprometido',tab:'budget'});
       for(let i=0;i<3;i++){const m=addMonth(month,i),x=monthStats(m);if(x.net<0)result.push({tone:'danger',title:'Déficit previsto',detail:monthLabel(m)+' · '+money(x.net),tab:'report',month:m})}
       for(const r of monthStats(month).rows.filter(r=>r.repeat==='installments'&&r.count>1&&r.index===r.count))result.push({tone:'good',title:r.description,detail:'Última parcela neste mês · '+money(r.amount),tab:'report',month});
@@ -1022,13 +1030,13 @@ html[data-theme=dark] .tool-alert-icon.warn{color:#ffdb8b;background:#41351e}
     }
     function alertsTool(){
       const alerts=financialAlerts();
-      return toolPanel('Central de alertas',alerts.length?alerts.map(a=>'<button class="tool-alert" data-tool-tab="'+esc(a.tab)+'" '+(a.date?'data-tool-date="'+esc(a.date)+'"':a.month?'data-tool-month="'+esc(a.month)+'"':'')+'><span class="tool-alert-icon '+a.tone+'">'+icon(a.tone==='good'?'check':'info',19)+'</span><span><b>'+esc(a.title)+'</b><small>'+esc(a.detail)+'</small></span>'+icon('chevRight',17)+'</button>').join(''):toolEmpty('Tudo em dia nos períodos monitorados.'),'Alertas internos, atualizados ao abrir o aplicativo. Inclui vencidos desde o mês anterior e contas dos próximos sete dias. Não são notificações push.');
+      return toolPanel('Central de alertas',alerts.length?alerts.map(a=>'<button class="tool-alert" data-tool-tab="'+esc(a.tab)+'" '+(a.date?'data-tool-date="'+esc(a.date)+'"':a.month?'data-tool-month="'+esc(a.month)+'"':'')+'><span class="tool-alert-icon '+a.tone+'">'+icon(a.tone==='good'?'check':'info',19)+'</span><span><b>'+esc(a.title)+'</b><small>'+esc(a.detail)+'</small></span>'+icon('chevRight',17)+'</button>').join(''):toolEmpty('Tudo em dia nos períodos monitorados.'),'Alertas internos, atualizados ao abrir o aplicativo. Inclui vencidos desde o mês anterior, contas e assinaturas dos próximos sete dias, orçamento e previsão. Não são notificações push.');
     }
     function reportTool(){
       const m=selectedMonth,x=monthStats(m),prev=monthStats(addMonth(m,-1)),categories=budgetRows(m).filter(r=>r.spent>0).sort((a,b)=>b.spent-a.spent);
       const paid=x.rows.filter(r=>r.kind==='expense'&&(r.status==='pago'||r.method==='credit'&&data.paidInvoices?.[r.cardId+'|'+m]));
       const receipts=x.rows.filter(r=>r.kind==='income'&&r.status==='pago');
-      return '<div class="tool-stat-grid">'+toolMoney('Receitas previstas',x.income)+toolMoney('Despesas previstas',x.outgo)+toolMoney('Resultado previsto',x.net,'Economia projetada',x.net<0?'negative':'positive')+toolMoney('Variação das despesas',x.outgo-prev.outgo,'Comparado ao mês anterior')+toolMoney('Receitas marcadas pagas',sumAmount(receipts))+toolMoney('Despesas marcadas pagas',sumAmount(paid))+'</div>'+toolPanel('Seu mês em números','<div class="tool-report-summary"><span>Margem prevista</span><strong>'+(x.income>0?esc((x.net/x.income*100).toLocaleString('pt-BR',{maximumFractionDigits:1}))+'%':'—')+'</strong></div><p class="tool-note">Relatório gerado automaticamente a partir dos lançamentos do mês de referência. Pagamentos dependem das marcações feitas no app; não equivalem a uma conciliação bancária completa.</p>',monthLabel(m))+toolPanel('Distribuição das despesas',categories.length?categories.map(r=>'<div class="tool-category"><div><b>'+esc(r.name)+'</b><span>'+esc(money(r.spent))+'</span></div><div class="tool-progress"><i style="width:'+Math.min(100,x.outgo?r.spent/x.outgo*100:0)+'%"></i></div></div>').join(''):toolEmpty('Sem despesas neste período.'));
+      return '<div class="tool-stat-grid">'+toolMoney('Receitas previstas',x.income)+toolMoney('Despesas previstas',x.outgo)+toolMoney('Resultado previsto',x.net,'Economia projetada',x.net<0?'negative':'positive')+toolMoney('Variação das despesas',x.outgo-prev.outgo,'Comparado ao mês anterior',x.outgo>prev.outgo?'negative':'positive')+toolMoney('Variação do resultado',x.net-prev.net,'Comparado ao mês anterior',x.net<prev.net?'negative':'positive')+toolMoney('Receitas marcadas pagas',sumAmount(receipts))+toolMoney('Despesas marcadas pagas',sumAmount(paid))+'</div>'+toolPanel('Seu mês em números','<div class="tool-report-summary"><span>Margem prevista</span><strong>'+(x.income>0?esc((x.net/x.income*100).toLocaleString('pt-BR',{maximumFractionDigits:1}))+'%':'—')+'</strong></div><p class="tool-note">Relatório gerado automaticamente a partir dos lançamentos do mês de referência. Pagamentos dependem das marcações feitas no app; não equivalem a uma conciliação bancária completa.</p>',monthLabel(m))+toolPanel('Distribuição das despesas',categories.length?categories.map(r=>'<div class="tool-category"><div><b>'+esc(r.name)+'</b><span>'+esc(money(r.spent))+'</span></div><div class="tool-progress"><i style="width:'+Math.min(100,x.outgo?r.spent/x.outgo*100:0)+'%"></i></div></div>').join(''):toolEmpty('Sem despesas neste período.'));
     }
     function wealthChart(months){
       if(months.length<2)return '';const points=months.slice(0,24).reverse().map(m=>({m,v:wealthSummary(m).net}));const vals=points.map(p=>p.v),lo=Math.min(0,...vals),hi=Math.max(0,...vals),range=hi-lo||1;
@@ -1065,7 +1073,7 @@ html[data-theme=dark] .tool-alert-icon.warn{color:#ffdb8b;background:#41351e}
         const edit=p.assets.find(x=>x.id===assetEditId&&x.month===selectedMonth);if(edit)Object.assign(edit,{name,kind:values.kind,amount});else p.assets.push({id:uid(),name,month:selectedMonth,kind:values.kind,amount});assetEditId=null;
       }else if(key==='simulate'){
         const parts=Number(values.parts),horizon=Number(values.horizon);
-        if(!['single','fixed','installment','income','payoff'].includes(values.type)||!monthRE.test(values.start)||!Number.isInteger(parts)||parts<1||parts>120||![6,12,24].includes(horizon)||values.type==='payoff'&&!data.entries.some(e=>e.id===values.entry&&e.kind==='expense'&&e.repeat==='installments')){toast('Revise os dados da simulação.');return}
+        if(!['single','fixed','installment','income','payoff'].includes(values.type)||!monthRE.test(values.start)||Number(values.start.slice(0,4))<1900||Number(values.start.slice(0,4))>2198||!Number.isInteger(parts)||parts<1||parts>120||![6,12,24].includes(horizon)||values.type==='payoff'&&!data.entries.some(e=>e.id===values.entry&&e.kind==='expense'&&e.repeat==='installments')){toast('Revise os dados da simulação.');return}
         scenario={type:values.type,amount,parts,start:values.start,horizon,entry:values.entry};render();return;
       }else return;
       refresh();toast('Informações salvas.');
